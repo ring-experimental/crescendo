@@ -1,0 +1,3 @@
+SURFACE: oil painting in the manner of 19th-century German Romantic painters (Caspar David Friedrich): visible confident brush strokes that follow the form, broad clear planes of color, soft half-tones, warm light planes and cool shadow planes, painted cloth folds, wear on leather, a little darker toward the bottom of the figure. No drawn outlines, no black contour lines, no line art, no photographic texture, no tiny patterns.
+LIGHT: soft even light from the front above. No hard cast shadows, no rim light, no strong highlights, no glow.
+No text, no letters, no labels, no logo, no border, no watermark.

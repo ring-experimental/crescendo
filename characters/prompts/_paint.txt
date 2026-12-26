@@ -1,0 +1,4 @@
+STYLE: painted in oils like a 19th-century German Romantic painting, with the light and palette of Caspar David Friedrich: visible confident brush strokes, broad clear planes of color, soft half-tones, restrained natural colors with a few rich accents. Stylized-realistic proportions, a strong readable silhouette, big simple shapes instead of tiny patterns. Soft even frontal studio light on the figure: no hard cast shadows, no rim light, no glow.
+BACKGROUND: one plain flat light warm grey (#cdc8be), nothing else: no ground, no shadow on the ground, no canvas texture, no vignette.
+
+No text, no letters, no labels, no arrows, no numbers, no logo, no border, no watermark.

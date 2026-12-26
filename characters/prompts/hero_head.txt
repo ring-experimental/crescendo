@@ -1,0 +1,9 @@
+Create one image, landscape 16:9: an orthographic HEAD MODEL SHEET for 3D modeling of the young man in the attached turnaround sheet. Only the head and the bare neck, no scarf, no collar, no clothes.
+
+LAYOUT: the same head painted four times side by side at exactly the same large scale, eyes on the same horizontal line: (1) straight front view, (2) exact side profile facing left, (3) straight back view, (4) three-quarter back view. Orthographic, no perspective. The heads do not overlap and are completely visible.
+
+FACE: the same man, but clearly younger: early twenties, smooth skin, fine straight nose, calm determined grey-blue eyes, slightly thicker dark grey eyebrows, mouth closed, perfectly symmetrical face in the front view.
+
+HAIR: medium-length silver-grey hair blown back by a strong mountain wind: about twelve LARGE clearly readable tapered locks with pointed tips. They start at a parting above HIS RIGHT eye, sweep up from the forehead and stream back and toward HIS LEFT side; two thin locks fall beside the face; at the nape four longer pointed locks reach the bottom of the neck. The ears are half covered. Big simple shapes, darker blue-grey between the locks, light silver on top.
+
+{{paint}}

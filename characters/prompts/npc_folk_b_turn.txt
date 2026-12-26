@@ -1,0 +1,17 @@
+Create one image: a professional 3D-modeling TURNAROUND SHEET (orthographic model sheet) of a friendly villager of a romantic fantasy adventure game: a VILLAGE MAN of an alpine lake town in the early 19th century, in traditional alpine dress.
+
+The attached image is the approved turnaround sheet of the hero of the same game. Use it ONLY as the guide for the painting style, the brushwork, the level of detail, the lighting, the plain background and the sheet layout. Do NOT copy that man or his clothes.
+
+{{layout3}}
+
+{{posea}}
+
+PROPORTIONS: a sturdy man of about 35 years, 1.78 meters tall, about 7 heads tall, broad shoulders.
+
+DESIGN:
+- a friendly weathered face, short brown hair, full short brown beard; a felt alpine hat with a narrow brim, a cord band and one small feather;
+- traditional everyday clothes: a white linen shirt with long sleeves, a short sleeveless wool vest in one plain color (medium grey-blue) with silver buttons, knee-length leather breeches (lederhosen) in one plain color (medium grey-brown) with suspenders joined by a cross strap on the chest;
+- cream knitted knee socks, heavy brown leather mountain shoes with laces.
+The vest and the breeches are each ONE plain color without any pattern, because the game will recolor them.
+
+{{paint}}

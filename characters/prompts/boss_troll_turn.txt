@@ -1,0 +1,22 @@
+Create one image: a professional 3D-modeling TURNAROUND SHEET (orthographic model sheet) of a giant boss of a romantic fantasy adventure game: the MOUNTAIN KING, an ancient alpine troll who has slept so long under a mountain that rocks and moss grew on him.
+
+{{style_ref}}
+
+{{layout3w}}
+
+POSE: neutral A-pose. Standing straight, legs apart, arms straight and held about 35 degrees away from the body, hands open and empty.
+
+PROPORTIONS: 5 meters tall, enormous, hunched and heavy: huge rounded back and shoulders, big round belly, very long thick arms with giant hands that reach the shins, short thick legs with broad flat feet, big head sitting low between the shoulders without a visible neck.
+
+DESIGN:
+- skin like weathered dark slate rock with a few big cracks; big flat slabs of rock grow on the shoulders, the back, the forearms and the knees; thick cushions of dark dead moss lie on the shoulders, the back and the head;
+- face: heavy brow, one very big round nose, wide mouth with two short lower tusks, tiny deep-set pale gold eyes, long pointed ears, a long beard of hanging moss and roots;
+- a tall crown woven from twisted spruce roots with pointed root ends standing up like organ pipes of different heights;
+- a loincloth of rough hide, held by a belt of thick rope with an old broken alphorn hanging at the hip;
+- on the belly a large faded gold brush-painted musical fermata symbol (an arc with a dot under it).
+
+THE WEAPON at the far right: a club 3 meters long: a whole gnarled spruce trunk whose roots at the upper end hold one huge angular boulder.
+
+COLOR: this being belongs to the Silence, a horde that has swallowed all music. Rock and skin are ink-dark indigo violet, from #1f1b33 in the shadows to #5d5678 in the lights, the moss is a dull grey violet, wood is dark grey violet, with a few pale faded gold (#cdbb86) marks. No green, no bright gold, no red, no blue, no skin tones.
+
+{{paint}}

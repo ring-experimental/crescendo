@@ -1,0 +1,6 @@
+TASK: The FIRST attached image is a plain orthographic 3D render sheet of a finished game character model. Paint over exactly this render so that it becomes a finished oil painting. The result will be projected back onto the 3D model, therefore the geometry must not change:
+- keep every figure in exactly the same place, at the same size, in the same pose, with the same outline, pixel for pixel; same number of figures, same order, same empty margins;
+- every garment edge, lapel, seam, button, strap, finger, hair lock and fold stays exactly where it is in the render;
+- do not add, remove, move, restyle or beautify any shape, and paint nothing outside the outlines;
+- keep the same plain flat background color, completely empty.
+Change ONLY the surface: turn the plain shaded plastic into painted materials.

@@ -1,0 +1,5 @@
+/** glb 안을 들여다본다: node tools/models/peek.mjs 파일 [이름 조각] */
+import { NodeIO } from '@gltf-transform/core'; import { ALL_EXTENSIONS } from '@gltf-transform/extensions'; import { MeshoptDecoder } from 'meshoptimizer';
+await MeshoptDecoder.ready; const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder }); const d = await io.read(process.argv[2]), k = process.argv[3] ?? '', r = d.getRoot();
+for (const s of r.listScenes()) console.log('scene', s.getName(), JSON.stringify(s.getExtras()).slice(0, 3000)); for (const n of r.listNodes()) if (n.getName().includes(k)) { const w = n.getWorldTranslation().map((v) => +v.toFixed(3)); console.log(n.getName().padEnd(22), 'parent', (n.getParentNode()?.getName() ?? '-').padEnd(16), w.join(', '), 'rot', n.getWorldRotation().map((v) => +v.toFixed(2)).join(' ')); }
+for (const a of r.listAnimations()) console.log('clip', a.getName()); for (const m of r.listMaterials()) console.log('mat', m.getName(), m.getAlphaMode());

@@ -1,0 +1,17 @@
+Create one image: a professional 3D-modeling MODEL SHEET (orthographic) of a small flying enemy of a romantic fantasy adventure game: the NOTE CROW, a crow made of black ink in the shape of a musical EIGHTH NOTE.
+
+{{style_ref}}
+
+LAYOUT: landscape 16:9. The SAME bird painted three times at the same scale, wings fully spread and level like in gliding flight: (1) upper left: straight front view, both wings spread to the full width; (2) upper right: exact side view facing left; (3) lower half: straight TOP view from above, with the beak pointing down and the wings spread left and right. Orthographic, no perspective distortion. Comfortable margins, nothing overlaps.
+
+DESIGN: wingspan 1.6 meters.
+- the body is one fat smooth oval like the solid black head of a note, slightly tilted, with a small crow head that grows out of it without a neck: a strong pointed beak and one pale gold round eye on each side;
+- from the back of the body rises one long thin stiff straight tail feather like the STEM of a note, pointing up and backward, and at its end hangs one curved pointed FLAG like the flag of an eighth note;
+- the two wings look as if painted with three or four broad strokes of a dry ink brush: few big long pointed feathers with ragged ends;
+- two small thin legs folded under the body;
+- a few thin faded gold staff lines run along each wing.
+Big simple shapes, very clear silhouette.
+
+{{silence}}
+
+{{paint}}

@@ -1,0 +1,15 @@
+/** 악기: 주법에 따라 쓰는 녹음 묶음 */
+type Inst = { sus: string; p?: string; stac?: string; spic?: string; spicb?: string; pizz?: string; trem?: string; roll?: string; g: number; pan: number; wet: number; /** 뚱기고 두면 울리는 악기 */ ring?: boolean };
+export const INST: Record<string, Inst> = {
+  vn1: { sus: 'vln_sus', p: 'vln_sus_p', stac: 'vln_spic', spic: 'vln_spic', spicb: 'vln_spic_b', pizz: 'vln_pizz', trem: 'vln_trem', g: 0.95, pan: -0.5, wet: 0.3 },
+  vn2: { sus: 'vln_sus', p: 'vln_sus_p', stac: 'vln_spic_b', spic: 'vln_spic_b', spicb: 'vln_spic', pizz: 'vln_pizz', trem: 'vln_trem', g: 0.78, pan: -0.22, wet: 0.3 },
+  va: { sus: 'vla_sus', stac: 'vla_spic', spic: 'vla_spic', pizz: 'vla_pizz', trem: 'vla_trem', g: 0.8, pan: 0.18, wet: 0.3 },
+  vc: { sus: 'vcl_sus', p: 'vcl_sus_p', stac: 'vcl_spic', spic: 'vcl_spic', spicb: 'vcl_spic_b', pizz: 'vcl_pizz', trem: 'vcl_trem', g: 0.95, pan: 0.4, wet: 0.28 },
+  cb: { sus: 'cb_sus', stac: 'cb_spic', spic: 'cb_spic', pizz: 'cb_pizz', trem: 'cb_trem', g: 0.9, pan: 0.55, wet: 0.22 },
+  solo: { sus: 'solo_vln', g: 0.9, pan: -0.2, wet: 0.36 }, harp: { sus: 'harp', g: 0.78, pan: -0.55, wet: 0.36, ring: true },
+  picc: { sus: 'picc_sus', stac: 'picc_stac', g: 0.42, pan: -0.16, wet: 0.36 }, fl: { sus: 'fl_sus', stac: 'fl_stac', g: 0.68, pan: -0.14, wet: 0.38 }, ob: { sus: 'ob_sus', stac: 'ob_stac', g: 0.62, pan: 0.1, wet: 0.36 }, cl: { sus: 'cl_sus', stac: 'cl_stac', g: 0.6, pan: -0.06, wet: 0.36 }, bn: { sus: 'bn_sus', stac: 'bn_stac', g: 0.72, pan: 0.16, wet: 0.34 },
+  hn: { sus: 'hn_sus', p: 'hn_sus_p', stac: 'hn_stac', g: 0.74, pan: -0.36, wet: 0.46 }, tpt: { sus: 'tpt_sus', stac: 'tpt_stac', g: 0.6, pan: 0.24, wet: 0.4 }, tbn: { sus: 'tbn_sus', stac: 'tbn_stac', g: 0.68, pan: 0.42, wet: 0.4 }, tuba: { sus: 'tuba_sus', stac: 'tuba_stac', g: 0.66, pan: 0.5, wet: 0.36 },
+  piano: { sus: 'piano', p: 'piano_p', g: 1.7, pan: -0.1, wet: 0.24 }, organ: { sus: 'organ', g: 0.72, pan: 0, wet: 0.5 },
+  timp: { sus: 'timp', p: 'timp_p', roll: 'timp_roll', g: 1.05, pan: 0.06, wet: 0.4, ring: true }, glock: { sus: 'glock', g: 0.36, pan: 0.3, wet: 0.42, ring: true }, xylo: { sus: 'xylo', g: 0.4, pan: 0.32, wet: 0.36, ring: true }, bells: { sus: 'bells', g: 0.7, pan: -0.3, wet: 0.55, ring: true },
+  bd: { sus: 'bd_f', p: 'bd_p', g: 0.9, pan: 0, wet: 0.4, ring: true }, sn: { sus: 'sn_f', p: 'sn_p', roll: 'sn_roll', g: 0.42, pan: 0.12, wet: 0.34, ring: true }, crash: { sus: 'crash', p: 'crash_p', g: 0.5, pan: 0.1, wet: 0.4, ring: true }, sus: { sus: 'sus_roll', p: 'sus_roll_s', stac: 'sus_hit', g: 0.34, pan: 0.16, wet: 0.4, ring: true }, tri: { sus: 'tri', stac: 'tri_m', g: 0.2, pan: 0.3, wet: 0.4, ring: true }, tamb: { sus: 'tamb', g: 0.26, pan: 0.24, wet: 0.34, ring: true }, gong: { sus: 'gong', g: 0.7, pan: 0, wet: 0.5, ring: true }, anvil: { sus: 'anvil', g: 0.4, pan: 0.2, wet: 0.4, ring: true }, belltree: { sus: 'belltree', g: 0.4, pan: 0, wet: 0.5, ring: true }, claves: { sus: 'claves', g: 0.24, pan: 0, wet: 0.36, ring: true }, sleigh: { sus: 'sleigh', g: 0.24, pan: 0.1, wet: 0.34, ring: true },
+};

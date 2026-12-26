@@ -1,0 +1,16 @@
+Create one image: a professional 3D-modeling TURNAROUND SHEET (orthographic model sheet) of a strange creature enemy of a romantic fantasy adventure game: the WALKING METRONOME, an old wooden mechanical metronome that has grown four legs like a beetle.
+
+{{style_ref}}
+
+LAYOUT: landscape 16:9. The SAME creature painted four times side by side at exactly the same scale and standing on the same ground line: (1) straight front view, (2) exact side view facing left, (3) straight back view, (4) three-quarter front view. Orthographic, no perspective distortion. Comfortable margins, nothing overlaps.
+
+DESIGN: 1.5 meters tall in total.
+- the body is a classic Maelzel metronome: a tall slim four-sided wooden pyramid with a flat top, standing upright, with a molded wooden base plate; its whole front side is open and shows a dark hollow with a vertical paper scale strip with short tick marks;
+- in front of the scale swings one long thin metal pendulum rod, pivoted at the bottom of the opening, pointing straight up and reaching a little above the top of the pyramid, with one trapezoid sliding weight in its upper half;
+- a small round winding key sits on the right side of the body, a small keyhole plate on the back;
+- four strong jointed legs of carved dark wood grow from the four lower corners of the base: each leg goes first outward and up to a knee and then straight down to a sharp point, like the legs of a spider or like curved furniture legs; round peg joints at the hip and at the knee.
+Big simple shapes, only a few parts.
+
+{{silence}}
+
+{{paint}}

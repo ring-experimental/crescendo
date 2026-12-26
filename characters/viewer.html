@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8" />
+<title>CRESCENDO 캐릭터 확인</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #a9b3b8; font: 13px/1.5 system-ui, 'Malgun Gothic', sans-serif; color: #1d2230; overflow: hidden; }
+  canvas { display: block; }
+  #ui { position: fixed; left: 12px; top: 12px; width: 232px; max-height: calc(100% - 24px); overflow: auto; background: #f3efe4ee; border-radius: 6px; padding: 12px; box-sizing: border-box; }
+  #ui h1 { font-size: 14px; margin: 0 0 8px; }
+  #ui label { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 5px 0; }
+  #ui select, #ui input[type=range] { width: 140px; }
+  #ui .row { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
+  #ui button { font: inherit; border: 1px solid #b9b19c; background: #fff; border-radius: 4px; padding: 3px 8px; cursor: pointer; }
+  #info { white-space: pre-wrap; color: #4a5160; margin-top: 6px; }
+</style>
+<div id="ui">
+  <h1>캐릭터 확인</h1>
+  <label>인물 <select id="who"></select></label>
+  <label>동작 <select id="clip"></select></label>
+  <label>빠르기 <input id="speed" type="range" min="0" max="1.5" step="0.05" value="1" /></label>
+  <label>바람 <input id="wind" type="range" min="0" max="4" step="0.1" value="1" /></label>
+  <label>날개 펴기 <input id="open" type="range" min="-1" max="1" step="0.05" value="0" /></label>
+  <label>날개 들기 <input id="lift" type="range" min="-0.6" max="0.7" step="0.05" value="0" /></label>
+  <div class="row"><button data-v="back">뒤 6m</button><button data-v="front">앞</button><button data-v="face">얼굴</button><button data-v="side">옆</button><button data-v="top">위</button></div>
+  <label>흔들림 <input id="spring" type="checkbox" checked /></label>
+  <label>성긴 면(_lod1) <input id="lod" type="checkbox" /></label>
+  <label>무기 <input id="weapon" type="checkbox" checked /></label>
+  <label>그림만(빛 끔) <input id="flat" type="checkbox" /></label>
+  <label>뼈 보기 <input id="bones" type="checkbox" /></label>
+  <label>눈 감기 <input data-m="blink" type="range" min="0" max="1" step="0.01" value="0" /></label>
+  <label>입 벌림 <input data-m="mouth_open" type="range" min="0" max="1" step="0.01" value="0" /></label>
+  <label>미소 <input data-m="smile" type="range" min="0" max="1" step="0.01" value="0" /></label>
+  <div id="info"></div>
+</div>
+<script type="module" src="./viewer.js"></script>
+</html>

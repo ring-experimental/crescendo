@@ -1,0 +1,21 @@
+# 출처와 라이선스
+
+`dist/`의 캐릭터 GLB에 들어간 것과, 만드는 데 쓴 것. 무료 에셋은 모두 받을 때 라이선스를 확인했고 **CC0 1.0**만 썼다. 유료판은 사지 않았다.
+
+## 결과물에 들어 있는 것
+
+| 무엇 | 만든 이 | 라이선스 | 어디에 |
+| --- | --- | --- | --- |
+| Universal Animation Library 1·2 (Standard) | Quaternius — <https://quaternius.com> | CC0 1.0 | 뼈대의 이름·부모·기준 회전(규격 65개), `anims_extra.glb`의 몇 동작이 시작하고 끝나는 자세 |
+| MakeHuman 기본 인체와 체형 타깃, `game_engine` 뼈 무게 (MPFB 2.0.18에 담긴 자료) | MakeHuman 팀, Joel Palmius 외 — <https://static.makehumancommunity.org> | 자료는 CC0 1.0 (애드온의 코드는 GPL-3.0이며 결과물에도 이 폴더에도 쓰지 않았다) | 사람 모양 인물의 몸·얼굴·손의 바탕과 뼈 무게 |
+| 설정화와 표면의 붓결 | 웹의 Gemini 이미지 생성으로 만든 **AI 생성 그림** | 직접 만든 것 | 모든 캐릭터의 baseColor 텍스처. 프롬프트는 [PROMPTS.md](PROMPTS.md) |
+| 옷·머리·무기·날개·전용 뼈대의 짐승, `anims_extra.glb`의 동작, 표면 바탕칠 | 이 폴더의 스크립트(`tools/forge/`)로 새로 지음 | 직접 만든 것 | 모든 캐릭터 |
+
+## 받아서 살펴보기만 하고 쓰지 않은 것
+
+- Quaternius *Universal Base Characters* (Standard), *Modular Character Outfits – Fantasy* (Standard) — CC0 1.0. 비례와 묶는 방식을 견줘 보았고, 결과물에는 들어 있지 않다.
+- Quaternius *Characters – Fantasy Races*, *Bestiary – Dungeon Monsters Kit* — itch.io 쪽에 **QAL License**로 적혀 있어(CC0 아님, 2026-12-26 확인) 받지 않았다.
+
+## 도구
+
+Blender 5.2 (배치 렌더와 그늘 굽기), NumPy·SciPy·OpenCV, glTF-Transform·meshoptimizer(MIT), sharp(Apache-2.0), three.js·Vite(MIT). 도구는 결과물에 들어가지 않는다.

@@ -1,0 +1,16 @@
+[
+ {"id":"hero","weapon":"hero_weapon.glb","height":1.78,"notes":"모프 blink·mouth_open·smile, 흔들림 뼈 x_coat·x_scarf·x_scarff·x_hair"},
+ {"id":"husk","weapon":"husk_weapon.glb","height":1.85,"notes":"무음병. 부러진 활"},
+ {"id":"brute","weapon":"brute_weapon.glb","height":2.7,"notes":"종 머리 거한. 종의 추 철퇴"},
+ {"id":"lancer","weapon":"lancer_weapon.glb","height":2.1,"notes":"음차 창병. 소리굽쇠 창"},
+ {"id":"metronome","height":1.5,"extraClips":["idle","walk","attack","stagger","death"],"notes":"전용 뼈대. 추 pendulum(회전축 원점, +Y)"},
+ {"id":"crow","height":0.8,"extraClips":["fly","glide","attack","hurt","death"],"notes":"전용 뼈대. 날개폭 1.6m, 원점은 몸 가운데"},
+ {"id":"boss_troll","weapon":"boss_troll_weapon.glb","height":5.0,"top":5.68,"notes":"산왕. 바위 곤봉"},
+ {"id":"boss_odile","height":2.3,"notes":"검은 백조. x_wing_l/r_01..04 (펴고 치기는 wings.js)"},
+ {"id":"boss_valkyrie","weapon":"boss_valkyrie_weapon.glb","height":2.6,"notes":"빙하의 발키리. 얼음 창, x_wing_l/r_01..04 (펴고 치기는 wings.js)"},
+ {"id":"boss_silence","weapon":"boss_silence_weapon.glb","height":4.2,"notes":"대침묵. 부러진 지휘봉, x_cape_*"},
+ {"id":"npc_bell","height":1.6,"notes":"종지기 할머니"},
+ {"id":"npc_luthier","height":1.75,"notes":"현악기 장인"},
+ {"id":"npc_folk_a","height":1.65,"notes":"디른들. 옷감 재질 tint_a(조끼)·tint_b(치마): 색을 줄 때는 baseColorFactor에 곱하지 말고 바꿔 넣는다"},
+ {"id":"npc_folk_b","height":1.78,"notes":"레더호젠. 옷감 재질 tint_a(조끼)·tint_b(반바지): 색을 줄 때는 baseColorFactor에 곱하지 말고 바꿔 넣는다"}
+]

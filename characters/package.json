@@ -1,0 +1,22 @@
+{
+  "name": "crescendo-characters",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "CRESCENDO 고도화 캐릭터 제작장. 결과는 dist/의 GLB",
+  "scripts": {
+    "viewer": "vite --port 5181 --strictPort",
+    "build": "node tools/build.mjs"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "meshoptimizer": "^1.3.0",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.6"
+  }
+}
