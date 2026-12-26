@@ -19,7 +19,7 @@ export class Cast {
   has(id: string) { return this.list.has(id); }
   gltf(file: string) { let p = this.cache.get(file); if (!p) this.cache.set(file, (p = loader.loadAsync(BASE + 'models/char/' + file).then((g) => ({ scene: g.scene, clips: g.animations })))); return p; }
 }
-const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _c = new THREE.Vector3(), _d = new THREE.Vector3(), _e = new THREE.Vector3(), _f = new THREE.Vector3(), _q = new THREE.Quaternion(), _r = new THREE.Quaternion(), _s = new THREE.Quaternion();
+const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _c = new THREE.Vector3(), _d = new THREE.Vector3(), _e = new THREE.Vector3(), _f = new THREE.Vector3(), _q = new THREE.Quaternion(), _r = new THREE.Quaternion(), _s = new THREE.Quaternion(), _k = new THREE.Quaternion();
 
 /** 움직이는 인물 하나 */
 export class Rig {
@@ -55,11 +55,11 @@ export class Rig {
   /** 세계 좌표가 정해진 뒤의 보정 (손발 맞추기) */
   after: ((r: Rig, dt: number) => void) | null = null;
   world(name: string, out = new THREE.Vector3()) { const b = this.by[name]; return b ? out.setFromMatrixPosition(b.matrixWorld) : out.copy(this.root.position); }
-  /** 두 마디 팔다리를 목표에 닿게 한다. pole은 팔꿈치·무릎이 향할 쪽 (세계 좌표 방향) */
-  ik(up: string, mid: string, end: string, target: THREE.Vector3, pole: THREE.Vector3, w = 1) {
-    const A = this.by[up], M = this.by[mid], E = this.by[end]; if (!A || !M || !E || w <= 0) return; const a = _a.setFromMatrixPosition(A.matrixWorld), m = _b.setFromMatrixPosition(M.matrixWorld), e = _c.setFromMatrixPosition(E.matrixWorld), l1 = a.distanceTo(m), l2 = m.distanceTo(e), t = _d.copy(e).lerp(target, w), d = _e.copy(t).sub(a), L = Math.min(Math.max(d.length(), Math.abs(l1 - l2) + 0.02), l1 + l2 - 0.004); d.normalize();
+  /** 두 마디 팔다리를 목표에 닿게 한다. pole은 팔꿈치·무릎이 향할 쪽 (세계 좌표 방향). keep이면 손목·발목은 동작이 정한 방향을 지킨다 */
+  ik(up: string, mid: string, end: string, target: THREE.Vector3, pole: THREE.Vector3, w = 1, keep = false) {
+    const A = this.by[up], M = this.by[mid], E = this.by[end]; if (!A || !M || !E || w <= 0) return; if (keep) E.getWorldQuaternion(_k); const a = _a.setFromMatrixPosition(A.matrixWorld), m = _b.setFromMatrixPosition(M.matrixWorld), e = _c.setFromMatrixPosition(E.matrixWorld), l1 = a.distanceTo(m), l2 = m.distanceTo(e), t = _d.copy(e).lerp(target, w), d = _e.copy(t).sub(a), L = Math.min(Math.max(d.length(), Math.abs(l1 - l2) + 0.02), l1 + l2 - 0.004); d.normalize();
     const c = (l1 * l1 + L * L - l2 * l2) / (2 * l1 * L), s = Math.sqrt(Math.max(0, 1 - c * c)), pv = _f.copy(pole).addScaledVector(d, -pole.dot(d)); if (pv.lengthSq() < 1e-6) return; pv.normalize(); const nm = d.clone().multiplyScalar(c * l1).addScaledVector(pv, s * l1).add(a), ne = d.clone().multiplyScalar(L).add(a);
-    rotTo(A, _q.setFromUnitVectors(m.clone().sub(a).normalize(), nm.clone().sub(a).normalize())); A.updateMatrixWorld(true); const m2 = new THREE.Vector3().setFromMatrixPosition(M.matrixWorld), e2 = new THREE.Vector3().setFromMatrixPosition(E.matrixWorld); rotTo(M, _q.setFromUnitVectors(e2.sub(m2).normalize(), ne.sub(m2).normalize())); M.updateMatrixWorld(true);
+    rotTo(A, _q.setFromUnitVectors(m.clone().sub(a).normalize(), nm.clone().sub(a).normalize())); A.updateMatrixWorld(true); const m2 = new THREE.Vector3().setFromMatrixPosition(M.matrixWorld), e2 = new THREE.Vector3().setFromMatrixPosition(E.matrixWorld); rotTo(M, _q.setFromUnitVectors(e2.sub(m2).normalize(), ne.sub(m2).normalize())); M.updateMatrixWorld(true); if (keep) { M.getWorldQuaternion(_r); E.quaternion.copy(_r.invert()).multiply(_k); E.updateMatrixWorld(true); }
   }
   /** 뼈를 세계 축으로 돌린다 */
   twist(name: string, axis: THREE.Vector3, ang: number) { const b = this.by[name]; if (b) { b.parent!.getWorldQuaternion(_r); _q.setFromAxisAngle(axis, ang); b.quaternion.premultiply(_r).premultiply(_q).premultiply(_r.invert()); } }
