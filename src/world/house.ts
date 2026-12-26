@@ -30,7 +30,11 @@ export function houseNear(b: Build, h: House, g0: Geo, g1: Geo) {
     for (let e = 0; e < h.fl; e++) for (let i = 0; i < n; i++) {
       const o = (i - (n - 1) / 2) * 2, c = Math.cos(ry), s = Math.sin(ry), m = f.at(o * c + half * s, e * FH, -o * s + half * c, ry), stone = h.stone && e === 0, base = stone ? 'Wall_UnevenBrick_' : 'Wall_Plaster_', isDoor = e === 0 && ((front && i === door) || (back && i === n - 1 - door)), q = r(), win = isDoor ? false : front || back ? q < 0.86 : q < 0.42;
       const T = stone ? WHITE : h.tint; const put = (name: string, t: Tint, set = 0) => g0.kit(k, name, m, t, set);
-      if (isDoor) { put(base + 'Door_Round', stone ? WHITE : T); g0.kit(k, ['Door_1_Round', 'Door_4_Round', 'Door_8_Round'][Math.floor(style * 3)], f.at((o - 0.55) * c + (half - 0.12) * s, 0, -(o - 0.55) * s + (half - 0.12) * c, ry), st); }
+      if (isDoor) {
+        // 벽의 구멍은 문짝보다 크다. 둘레는 문틀이 메우고, 창살 사이는 문 뒤에 댄 판이 막는다
+        const D = (a: number, y: number, q: number) => [(o + a) * c + (half + q) * s, y, -(o + a) * s + (half + q) * c] as const, P = (a: number, y: number) => f.p(...D(a, y, -0.25));
+        put(base + 'Door_Round', T); put(stone ? 'DoorFrame_Round_Brick' : 'DoorFrame_Round_WoodDark', WHITE); g0.kit(k, ['Door_1_Round', 'Door_4_Round', 'Door_8_Round'][Math.floor(style * 3)], f.at(...D(-0.515, 0, -0.12), ry), st); g0.quad(P(-0.72, 0), P(0.72, 0), P(0.72, 2.56), P(-0.72, 2.56), KIT.wood, [44, 34, 30]);
+      }
       else if (win) { put(base + `Window_${sh}_${thin ? 'Round' : rd}`, T); put(`Window_${sh}_${thin ? 'Round1' : rd + '1'}`, WHITE); if (shut && (e > 0 || q > 0.4)) put(`WindowShutters_${sh}_${thin ? 'Round' : rd}_${q < 0.08 ? 'Closed' : 'Open'}`, st); if (front && e > 0 && q > 0.45) flowers(g0, g1, f, o, e * FH + 0.86, half + 0.17, ry, r() * 1e6); }
       else put(!stone && style > 0.55 && e > 0 ? 'Wall_Plaster_WoodGrid' : base + 'Straight', T);
     }

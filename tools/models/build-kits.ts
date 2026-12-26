@@ -18,7 +18,7 @@ const SRC = {
   n: `${Q}/stylized_nature_megakitstandard/x/glTF`,
 };
 const PICK: Record<keyof typeof SRC, RegExp> = {
-  v: /^(Wall_|Roof_(RoundTiles|Front_Brick[468]$|Front_Brick2|Dormer|Tower|2x4|Wooden_2x1$|Wooden_2x1_Center$|Support2)|Corner_Exterior_Wood|Corner_ExteriorWide_Wood|Floor_WoodDark$|Floor_WoodLight$|Door_[148]_|Balcony_Cross|Overhang_(Plaster|UnevenBrick)_(Long|Short)$|Stairs_Exterior_(Straight$|Platform$|Sides$|SingleSide$)|Prop_|Window)/,
+  v: /^(Wall_|Roof_(RoundTiles|Front_Brick[468]$|Front_Brick2|Dormer|Tower|2x4|Wooden_2x1$|Wooden_2x1_Center$|Support2)|Corner_Exterior_Wood|Corner_ExteriorWide_Wood|Floor_WoodDark$|Floor_WoodLight$|Door_[148]_|DoorFrame_Round_|Balcony_Cross|Overhang_(Plaster|UnevenBrick)_(Long|Short)$|Stairs_Exterior_(Straight$|Platform$|Sides$|SingleSide$)|Prop_|Window)/,
   p: /^(Anvil_Log|Bag|Banner_1$|Banner_2$|Barrel$|Barrel_Apples|Barrel_Holder|Bench|Bucket_Wooden_1|Crate_Wooden|Chest_Wood|FarmCrate_(Apple|Carrot)|Lantern_Wall|Rope_1|Stall_|Stool|Chair_1|Table_Large|Torch_Metal|Vase_|Workbench$|Cauldron|BookStand|CandleStick_Stand|Mug|WeaponStand|Dummy|Shield_Wooden)/,
   n: /^(CommonTree|Pine|TwistedTree|DeadTree_[123]|Bush|Fern|Flower_|Rock_Medium|RockPath_(Round|Square)_Wide|Pebble_Round_1|Mushroom_Common|Plant_1$|Plant_1_Big|Clover_1|Grass_Wispy_Tall)/,
 };
