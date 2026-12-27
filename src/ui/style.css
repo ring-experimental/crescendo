@@ -13,6 +13,8 @@ html { font-size: clamp(11px, 1.72vh, 27px); }
 #ui i { font-family: var(--la); font-style: italic; }
 kbd { display: inline-flex; align-items: center; justify-content: center; min-width: 1.75em; height: 1.75em; padding: 0 .42em; margin: 0 .12em; box-sizing: border-box; font: 600 .84em/1 var(--kr); color: var(--ink); background: linear-gradient(#fbf4e2, #e2d2ae); border-radius: .3em; box-shadow: 0 .12em 0 #8d6d3a, 0 .2em .5em #0006; vertical-align: .06em; }
 kbd.pad { border-radius: 50%; padding: 0; }
+kbd.pad.long { border-radius: 1em; padding: 0 .6em; }
+kbd.pad svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
 /* 화면 가리개와 위아래 띠 */
 .veil { position: absolute; inset: 0; opacity: 0; background: #0f0c0e; }
