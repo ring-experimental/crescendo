@@ -2,6 +2,7 @@
  * Quaternius의 CC0 동작 라이브러리 1·2를 한 뼈대(언리얼 이름 65관절)로 합친다.
  * NVIDIA Kimodo와 ProtoMotions로 새로 만든 동작(assets-src/motion/clips.bin, anims.bin과 같은 형식)이 있으면 같은 이름의 원래 동작을 대신한다.
  *   node tools/models/build-anims.ts
+ * 주인공의 달리기와 질주는 hero-run.ts가 짓는다.
  * 결과: public/models/anims.bin (게임용: 30fps로 뜬 회전값), public/models/anims.glb (캐릭터 작업용: 이름만 맞춘 전체 동작)
  */
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
@@ -9,6 +10,7 @@ import { gunzipSync, gzipSync } from 'node:zlib';
 import { NodeIO, type Document, type Node } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { mergeDocuments, prune, dedup, resample, unpartition, weld } from '@gltf-transform/functions';
+import { heroRuns } from './hero-run.ts';
 
 const Q = 'assets-src/quaternius';
 const F1 = `${Q}/universal_animation_librarystandard/x/Animation Library[Standard]/Godot/AnimationLibrary_Godot_Standard.glb`;
@@ -66,6 +68,7 @@ function made(): Clip[] {
   let o = 4 + n, r = o + N * 2; r += (4 - (r % 4)) % 4; return h.clips.map(([name, dur, frames]) => { const rot = new Int16Array(frames * S), root = new Float32Array(frames * 6); for (let i = 0; i < rot.length; i++) rot[i] = ((b[o + i] << 8) | b[o + N + i]) + (i < S ? 0 : rot[i - S]); for (let i = 0; i < root.length; i++) root[i] = b.readFloatLE(r + i * 4); o += rot.length; r += root.length * 4; return { name, dur, frames, rot, root }; });
 }
 const fresh = made(); for (const c of fresh) { const i = uniq.findIndex((u) => u.name === c.name); if (i < 0) throw new Error('대신할 동작이 없다: ' + c.name); uniq[i] = c; }
+for (const c of heroRuns(names, parent, rest, uniq)) { uniq.push(c); fresh.push(c); }
 console.log('동작', n1, '+', clips.length - n1, '=', uniq.length, '새로 바꾼 것', fresh.length, '프레임', uniq.reduce((s, c) => s + c.frames, 0));
 
 const J = names.length; let ro = 0, to = 0;
@@ -84,7 +87,7 @@ console.log('anims.bin', (gz.length / 1e6).toFixed(2) + 'MB');
   const a1 = d1.getRoot().listAnimations(); const have = new Set(d2.getRoot().listAnimations().map((a) => a.getName()));
   const map = mergeDocuments(d2, d1); const byName = new Map(joints.map((j) => [j.getName(), j]));
   for (const a of a1) { const m = map.get(a) as ReturnType<Document['createAnimation']>; if (have.has(a.getName())) { m.dispose(); continue; } for (const c of m.listChannels()) { const t = byName.get(c.getTargetNode()?.getName() ?? ''); if (t) c.setTargetNode(t); else c.dispose(); } }
-  const buf = d2.getRoot().listBuffers()[0]; for (const c of fresh) { const a = d2.getRoot().listAnimations().find((q) => q.getName() === c.name); if (!a) throw new Error('GLB에 없는 동작: ' + c.name); for (const x of a.listChannels()) x.dispose(); for (const x of a.listSamplers()) x.dispose(); const J = names.length, time = d2.createAccessor().setType('SCALAR').setArray(Float32Array.from({ length: c.frames }, (_, f) => (f / (c.frames - 1)) * c.dur)).setBuffer(buf), put = (j: number, path: 'rotation' | 'translation', v: Float32Array<ArrayBuffer>) => { const s = d2.createAnimationSampler().setInput(time).setOutput(d2.createAccessor().setType(path === 'rotation' ? 'VEC4' : 'VEC3').setArray(v).setBuffer(buf)).setInterpolation('LINEAR'); a.addSampler(s).addChannel(d2.createAnimationChannel().setTargetNode(joints[j]).setTargetPath(path).setSampler(s)); };
+  const buf = d2.getRoot().listBuffers()[0]; for (const c of fresh) { const a = d2.getRoot().listAnimations().find((q) => q.getName() === c.name) ?? d2.createAnimation(c.name); for (const x of a.listChannels()) x.dispose(); for (const x of a.listSamplers()) x.dispose(); const J = names.length, time = d2.createAccessor().setType('SCALAR').setArray(Float32Array.from({ length: c.frames }, (_, f) => (f / (c.frames - 1)) * c.dur)).setBuffer(buf), put = (j: number, path: 'rotation' | 'translation', v: Float32Array<ArrayBuffer>) => { const s = d2.createAnimationSampler().setInput(time).setOutput(d2.createAccessor().setType(path === 'rotation' ? 'VEC4' : 'VEC3').setArray(v).setBuffer(buf)).setInterpolation('LINEAR'); a.addSampler(s).addChannel(d2.createAnimationChannel().setTargetNode(joints[j]).setTargetPath(path).setSampler(s)); };
     for (let j = 0; j < J; j++) { const v = new Float32Array(c.frames * 4); for (let f = 0; f < c.frames; f++) { const q = [0, 1, 2, 3].map((k) => c.rot[(f * J + j) * 4 + k]), l = Math.hypot(...q); q.forEach((x, k) => (v[f * 4 + k] = x / l)); } put(j, 'rotation', v); } ['root', 'pelvis'].forEach((n, w) => put(ix.get(n)!, 'translation', Float32Array.from({ length: c.frames * 3 }, (_, i) => c.root[Math.floor(i / 3) * 6 + w * 3 + (i % 3)]))); }
   const scenes = d2.getRoot().listScenes(); for (const s of scenes.slice(1)) { for (const n of s.listChildren()) n.dispose(); s.dispose(); } d2.getRoot().setDefaultScene(scenes[0]);
   await d2.transform(resample({ tolerance: 0.0004 }), dedup(), prune(), weld(), unpartition());

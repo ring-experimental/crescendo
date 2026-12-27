@@ -14,12 +14,14 @@
 
 ## 사람 모양 인물이 함께 쓰는 동작
 
-게임의 `public/models/anims.bin`에 든 동작 79개다. `dist/`에는 들어 있지 않다.
+게임의 `public/models/anims.bin`에 든 동작 81개다. `dist/`에는 들어 있지 않다.
 
 | 무엇 | 만든 이 | 라이선스 |
 | --- | --- | --- |
 | 64개 | Quaternius, Universal Animation Library 1·2 | CC0 1.0 |
 | 15개: 칼 공격 일곱(`Sword_Regular_A·B·C·Combo`, `Sword_Attack`, `Sword_Dash_RM`, `OverhandThrow`), 걷기·달리기·질주, 칼 든 대기, 맞기 셋(`Hit_Chest`, `Hit_Head`, `Hit_Knockback`), 쓰러짐 | 위의 CC0 동작에서 자세를 본보기로 가져와 이 게임을 위해 새로 만들었다. 공격과 달리기는 NVIDIA **Kimodo** — <https://github.com/nv-tlabs/kimodo>, 나머지는 Kimodo의 동작을 NVIDIA **ProtoMotions**의 물리 몸이 따라 한 것 — <https://github.com/NVlabs/ProtoMotions> | 두 도구의 코드는 Apache-2.0, 모델은 NVIDIA Open Model License(결과물의 권리를 주장하지 않는다고 적혀 있다, 2026-12-27 확인). 코드도 모델도 게임에 들어 있지 않다 |
+
+주인공의 달리기와 질주(`Jog_Hero_Loop`, `Sprint_Hero_Loop`)는 `tools/models/hero-run.ts`가 관절 각도로 직접 짓는다. 손가락 모양만 위의 동작에서 가져온다.
 
 ## 받아서 살펴보기만 하고 쓰지 않은 것
 
