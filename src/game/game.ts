@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { Anims } from '../actors/anim.ts';
+import { Feet } from '../actors/feet.ts';
 import { Cast, Rig } from '../actors/rig.ts';
 import { Conductor } from '../audio/conductor.ts';
 import { Engine } from '../audio/engine.ts';
@@ -21,7 +22,7 @@ export class Game {
   constructor(canvas: HTMLCanvasElement, q: Quality) { this.stage = new Stage(canvas); this.stage.setQuality(q); this.world = new World(this.stage); this.inp = new Input(canvas); }
   async load(step: (k: number, s: string) => void) {
     this.ctx = new AudioContext({ latencyHint: 'interactive' }); this.eng = new Engine(this.ctx); this.k = new Conductor(this.eng); this.k.add(...PIECES); this.sfx = new Sfx(this.eng, this.k);
-    const snd = this.eng.open(), [db, cast] = await Promise.all([Anims.load(), Cast.load(), this.world.load((k, s) => step(k * 0.9, s), snd), snd]); this.db = db; this.cast = cast; const w = this.world, sol = w.build.sol; await db.extra(cast); this.cam = new Cam(sol); this.rig = await Rig.make(cast, 'hero', db, this.stage); w.scene.add(this.rig.root); this.vfx = new Vfx(sol); w.scene.add(this.vfx.group);
+    const snd = this.eng.open(), [db, cast] = await Promise.all([Anims.load(), Cast.load(), this.world.load((k, s) => step(k * 0.9, s), snd), snd]); this.db = db; this.cast = cast; const w = this.world, sol = w.build.sol; Feet.stand(sol); await db.extra(cast); this.cam = new Cam(sol); this.rig = await Rig.make(cast, 'hero', db, this.stage); w.scene.add(this.rig.root); this.vfx = new Vfx(sol); w.scene.add(this.vfx.group);
     const sfx = this.sfx, vfx = this.vfx; this.pl = new Player(this.rig, sol, { judge: (t) => this.k.judge(t), onBeat: (k, q, p) => this.fight.moved(k, q, p), sound: (n, k, p) => sfx.move(n, k, p), dust: (p, n, k) => vfx.dust(p, n, k), hurt: (n) => this.fight.damage(n, false, true), land: () => {}, splash: (p, k) => vfx.splash(p, k) }); this.pl.hay = w.build.hay; this.pl.cling.relief = new Relief(w.build);
     this.fight = new Fight({ pl: this.pl, sol, cam: this.cam, vfx, sfx, k: this.k, st: this.stage, scene: w.scene, db, cast }); await this.k.prepare('battle'); step(1, '');
     this.aspect(); addEventListener('resize', () => { this.stage.resize(true); w.applyQuality(); this.aspect(); });

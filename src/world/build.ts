@@ -26,7 +26,7 @@ export class Build {
   /** 난간이 있는 계단. (x,z)는 아래쪽 끝의 가운데, yaw 방향으로 오른다 */
   stairs(x: number, z: number, y0: number, y1: number, w: number, run: number, yaw: number, l = KIT.ashlar, t: Tint = [214, 206, 192], rail = true) {
     const n = Math.max(2, Math.round((y1 - y0) / 0.26)), dx = Math.sin(yaw), dz = Math.cos(yaw), g = this.s(x, z), rh = (y1 - y0) / n, rn = run / n; for (let i = 0; i < n; i++) { const q = (i + 0.5) * rn; g.box(x + dx * q, y0 - 0.6, z + dz * q, w, 0.6 + rh * (i + 1), rn + 0.01, yaw, l, t, 2, 1 | 2 | 4 | 8 | 16); }
-    this.sol.box(x + dx * run / 2, z + dz * run / 2, w, run, y0 - 1.5, y0, yaw, 0, TOP.ramp, y1);
+    this.sol.box(x + dx * run / 2, z + dz * run / 2, w, run, y0 - 1.5, y0, yaw, 0, TOP.ramp, y1, 'steps');
     if (rail) for (const s of [-1, 1]) { const ox = Math.cos(yaw) * s * (w / 2 + 0.2), oz = -Math.sin(yaw) * s * (w / 2 + 0.2), a = [x + ox, y0, z + oz], b = [x + ox + dx * run, y1, z + oz + dz * run], hx = Math.cos(yaw) * 0.2, hz = -Math.sin(yaw) * 0.2, H = 0.85, P = (p: number[], sgn: number, h: number) => [p[0] + hx * sgn, p[1] + h, p[2] + hz * sgn];
       g.quad(P(a, 1, -1), P(b, 1, -1), P(b, 1, H), P(a, 1, H), l, t, 0, 0, run / 2, 1); g.quad(P(b, -1, -1), P(a, -1, -1), P(a, -1, H), P(b, -1, H), l, t, 0, 0, run / 2, 1); g.quad(P(a, -1, H), P(a, 1, H), P(b, 1, H), P(b, -1, H), l, t, 0, 0, 0.3, run / 2); g.quad(P(a, -1, -1), P(a, 1, -1), P(a, 1, H), P(a, -1, H), l, t); g.quad(P(b, 1, -1), P(b, -1, -1), P(b, -1, H), P(b, 1, H), l, t);
       this.sol.box(x + ox + dx * run / 2, z + oz + dz * run / 2, 0.4, run, y0 - 1.5, y0 + H, yaw, F.thin, TOP.ramp, y1 + H); }

@@ -16,6 +16,12 @@
   const springs = new Springs(gltf.scene, gltf.scene.userData.springs);
   mixer.update(dt); model.updateMatrixWorld(true); springs.update(dt, wind);   // 순간이동하면 springs.reset()
   ```
+- 다리를 덮는 옷자락에는 값 셋이 더 있다(지금은 주인공의 코트만 쓴다). 게임의 `src/actors/springs.ts`도 같은 셈을 하니 한쪽을 고치면 다른 쪽도 고친다.
+  - `lead`: 따를 허벅지. 사슬을 실은 뼈(`x_hip…`)가 다리를 따라 뒤와 바깥으로 함께 밀려난다. 다리가 앞이나 안쪽으로 가면 따라가지 않고 그대로 늘어져 있다.
+  - `out`: 바깥으로 따르는 비율(적지 않으면 1).
+  - `face`: 옷의 겉이 보는 쪽. 다리 안쪽에 낀 마디를 이쪽으로 빼낸다.
+  - `lead`가 있는 사슬은 쉴 때의 거리보다 멀리 밀지 않는다. 그래서 `radius`를 넉넉히 잡아도 가만히 선 모양이 부풀지 않는다.
+  - `lead`가 있는 인물은 게임에서 옷자락 셰이딩도 달라진다(`src/gfx/paint.ts`의 `charMaterial`, `cloth`). 자락이 뒤틀려 법선이 뒤집힌 곳에서 실제 면의 방향을 써서 허옇게 뜨지 않게 한다. 날개 깃털은 그 밝은 가장자리로 결이 보이므로, 날개가 있는 인물에는 `lead`를 쓰기 전에 모습을 먼저 견준다.
 
 ## 쥐는 뼈와 무기
 

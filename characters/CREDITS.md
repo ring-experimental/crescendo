@@ -12,6 +12,15 @@
 | 주인공의 턴테이블 영상 | 설정화를 바탕으로 Gemini로 만든 **AI 생성 영상** | 직접 만든 것 | `hero.glb`의 모양을 이 영상에서 되살렸다. 영상 자체는 들어 있지 않다 |
 | 옷·머리·무기·날개·전용 뼈대의 짐승, `anims_extra.glb`의 동작, 표면 바탕칠 | 이 폴더의 스크립트(`tools/forge/`)로 새로 지음 | 직접 만든 것 | 모든 캐릭터 |
 
+## 사람 모양 인물이 함께 쓰는 동작
+
+게임의 `public/models/anims.bin`에 든 동작 79개다. `dist/`에는 들어 있지 않다.
+
+| 무엇 | 만든 이 | 라이선스 |
+| --- | --- | --- |
+| 64개 | Quaternius, Universal Animation Library 1·2 | CC0 1.0 |
+| 15개: 칼 공격 일곱(`Sword_Regular_A·B·C·Combo`, `Sword_Attack`, `Sword_Dash_RM`, `OverhandThrow`), 걷기·달리기·질주, 칼 든 대기, 맞기 셋(`Hit_Chest`, `Hit_Head`, `Hit_Knockback`), 쓰러짐 | 위의 CC0 동작에서 자세를 본보기로 가져와 이 게임을 위해 새로 만들었다. 공격과 달리기는 NVIDIA **Kimodo** — <https://github.com/nv-tlabs/kimodo>, 나머지는 Kimodo의 동작을 NVIDIA **ProtoMotions**의 물리 몸이 따라 한 것 — <https://github.com/NVlabs/ProtoMotions> | 두 도구의 코드는 Apache-2.0, 모델은 NVIDIA Open Model License(결과물의 권리를 주장하지 않는다고 적혀 있다, 2026-12-27 확인). 코드도 모델도 게임에 들어 있지 않다 |
+
 ## 받아서 살펴보기만 하고 쓰지 않은 것
 
 - Quaternius *Universal Base Characters* (Standard), *Modular Character Outfits – Fantasy* (Standard) — CC0 1.0. 비례와 묶는 방식을 견줘 보았고, 결과물에는 들어 있지 않다.

@@ -7,6 +7,7 @@ import { charMaterial, depthMaterial } from '../gfx/paint.ts';
 import type { Stage } from '../gfx/stage.ts';
 import { type Anims, Mixer } from './anim.ts';
 import { type SpringDef, Springs } from './springs.ts';
+import { Feet } from './feet.ts';
 
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 // 모델 속 그림은 <img>로 푼다. 원래 방식(blob: 주소를 fetch)은 외부 접근을 막아 둔 페이지(CSP)에서 막혀 인물이 하얗게 된다
@@ -23,7 +24,7 @@ const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _c = new THREE.Vector3
 
 /** 움직이는 인물 하나 */
 export class Rig {
-  root = new THREE.Group(); model: THREE.Object3D; bones: (THREE.Object3D | undefined)[] = []; by: Record<string, THREE.Object3D> = {}; mix: Mixer; springs: Springs | null = null; mats: THREE.ShaderMaterial[] = []; meshes: THREE.Mesh[] = []; k = 1; private pr = new THREE.Vector3(); private stage: Stage; morph: THREE.Mesh[] = []; height = 1.8; lod = 0; /** 자세를 만든 뒤, 화면에 그리기 전에 손보는 곳 */ post: ((r: Rig, dt: number) => void) | null = null; /** 색 보정 */ tint = { value: new THREE.Color(1, 1, 1) };
+  root = new THREE.Group(); model: THREE.Object3D; bones: (THREE.Object3D | undefined)[] = []; by: Record<string, THREE.Object3D> = {}; mix: Mixer; springs: Springs | null = null; mats: THREE.ShaderMaterial[] = []; meshes: THREE.Mesh[] = []; k = 1; private pr = new THREE.Vector3(); private stage: Stage; morph: THREE.Mesh[] = []; height = 1.8; lod = 0; feet = new Feet(this); /** 자세를 만든 뒤, 화면에 그리기 전에 손보는 곳 */ post: ((r: Rig, dt: number) => void) | null = null; /** 색 보정 */ tint = { value: new THREE.Color(1, 1, 1) };
   constructor(model: THREE.Object3D, db: Anims, stage: Stage, defs?: SpringDef[]) {
     this.model = model; this.stage = stage; this.mix = new Mixer(db); this.root.add(model); model.traverse((o) => { this.by[o.name] ??= o; }); this.bones = db.names.map((n) => this.by[n]); const p = this.bones[db.pelvis]; if (p) { this.pr.copy(p.position); this.k = p.position.length() / Math.hypot(db.rp[db.pelvis * 3], db.rp[db.pelvis * 3 + 1], db.rp[db.pelvis * 3 + 2]); } if (defs?.length) this.springs = new Springs(model, defs);
   }
@@ -35,7 +36,7 @@ export class Rig {
   dress(o: THREE.Object3D, opt: { mask?: number; tint?: Record<string, THREE.Color> } = {}) {
     const cache = new Map<THREE.Material, THREE.ShaderMaterial>(); o.traverse((n) => {
       const m = n as THREE.Mesh; if (!m.isMesh) return; const s = m.material as THREE.MeshStandardMaterial; let q = cache.get(s); const glow = /^(ds_)?glow_/.test(s.name), dye = opt.tint?.[s.name.match(/tint_[ab]/)?.[0] ?? ''];
-      if (!q) { q = charMaterial({ map: s.map ?? s.emissiveMap, color: dye ? new THREE.Color(1, 1, 1) : s.color?.clone(), rough: s.roughness, glow: glow ? (s.emissive?.clone() ?? new THREE.Color(1, 1, 1)).multiplyScalar(2.6) : null, mask: opt.mask ?? 0, vcol: !!m.geometry.attributes.color, side: s.side, alphaTest: s.alphaTest || undefined, tint: dye ? { value: dye } : this.tint }); q.name = s.name; cache.set(s, q); this.mats.push(q); }
+      if (!q) { q = charMaterial({ map: s.map ?? s.emissiveMap, color: dye ? new THREE.Color(1, 1, 1) : s.color?.clone(), rough: s.roughness, glow: glow ? (s.emissive?.clone() ?? new THREE.Color(1, 1, 1)).multiplyScalar(2.6) : null, mask: opt.mask ?? 0, vcol: !!m.geometry.attributes.color, side: s.side, alphaTest: s.alphaTest || undefined, tint: dye ? { value: dye } : this.tint, cloth: this.springs?.chains.some((c) => c.lead) }); q.name = s.name; cache.set(s, q); this.mats.push(q); }
       m.material = q; m.frustumCulled = false; if (/_lod1$/.test(m.name)) m.visible = false; else { m.layers.enable(1); this.stage.casters.push({ mesh: m, depth: SKIN_DEPTH() }); } if (m.morphTargetDictionary) this.morph.push(m); this.meshes.push(m);
     });
   }
@@ -48,9 +49,9 @@ export class Rig {
   play(n: string, o?: Parameters<Mixer['play']>[1]) { return this.mix.play(n, o); }
   /** 자세 → 뼈 */
   update(dt: number, wind = 1) {
-    if (this.morph.length) this.mien(dt); this.mix.update(dt); const q = this.mix.q, B = this.bones, db = this.mix.db; for (let i = 0; i < B.length; i++) { const b = B[i]; if (b) b.quaternion.set(q[i * 4], q[i * 4 + 1], q[i * 4 + 2], q[i * 4 + 3]); }
+    if (this.morph.length) this.mien(dt); this.feet.pace(dt); this.mix.update(dt); const q = this.mix.q, B = this.bones, db = this.mix.db; for (let i = 0; i < B.length; i++) { const b = B[i]; if (b) b.quaternion.set(q[i * 4], q[i * 4 + 1], q[i * 4 + 2], q[i * 4 + 3]); }
     const p = B[db.pelvis], t = this.mix.tr, o = db.pelvis * 3; if (p) p.position.set(this.pr.x + (t[3] - db.rp[o]) * this.k, this.pr.y + (t[4] - db.rp[o + 1]) * this.k, this.pr.z + (t[5] - db.rp[o + 2]) * this.k);
-    this.post?.(this, dt); this.root.updateMatrixWorld(true); this.after?.(this, dt); this.springs?.update(dt, wind);
+    this.post?.(this, dt); this.root.updateMatrixWorld(true); this.feet.update(dt); this.after?.(this, dt); this.springs?.update(dt, wind);
   }
   /** 세계 좌표가 정해진 뒤의 보정 (손발 맞추기) */
   after: ((r: Rig, dt: number) => void) | null = null;
