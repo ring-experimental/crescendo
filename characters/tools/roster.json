@@ -12,5 +12,9 @@
  {"id":"npc_bell","height":1.6,"notes":"종지기 할머니"},
  {"id":"npc_luthier","height":1.75,"notes":"현악기 장인"},
  {"id":"npc_folk_a","height":1.65,"notes":"디른들. 옷감 재질 tint_a(조끼)·tint_b(치마): 색을 줄 때는 baseColorFactor에 곱하지 말고 바꿔 넣는다"},
- {"id":"npc_folk_b","height":1.78,"notes":"레더호젠. 옷감 재질 tint_a(조끼)·tint_b(반바지): 색을 줄 때는 baseColorFactor에 곱하지 말고 바꿔 넣는다"}
+ {"id":"npc_folk_b","height":1.78,"notes":"레더호젠. 옷감 재질 tint_a(조끼)·tint_b(반바지): 색을 줄 때는 baseColorFactor에 곱하지 말고 바꿔 넣는다"},
+ {"id":"npc_mina","from":"npc_folk_a","height":1.65,"notes":"미나. npc_folk_a의 몸과 옷에 얼굴과 색만 다르다 (tools/forge/townswomen.py). 옷감 재질 이름도 같다"},
+ {"id":"npc_liesl","from":"npc_folk_a","height":1.65,"notes":"리즐. npc_folk_a의 몸과 옷에 얼굴과 색만 다르다 (tools/forge/townswomen.py). 옷감 재질 이름도 같다"},
+ {"id":"npc_greta","from":"npc_folk_a","height":1.65,"notes":"그레타. npc_folk_a의 몸과 옷에 얼굴과 색만 다르다 (tools/forge/townswomen.py). 옷감 재질 이름도 같다"},
+ {"id":"npc_elsa","from":"npc_folk_a","height":1.65,"notes":"엘자. npc_folk_a의 몸과 옷에 얼굴과 색만 다르다 (tools/forge/townswomen.py). 옷감 재질 이름도 같다"}
 ]
