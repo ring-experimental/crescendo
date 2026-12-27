@@ -12,19 +12,23 @@ import { column, dome, lyre } from './town.ts';
 const S = KIT.ashlar;
 /** 움직이는 것들: 풍차 날개처럼 매 프레임 도는 물체 */
 export type Mover = { mesh: THREE.Object3D; tick: (dt: number, t: number) => void };
-export type Zip = { a: P3; b: P3; /** 아직 걸리지 않은 줄 */ off?: boolean; /** 위로 끌어 올리는 줄 */ rise?: boolean };
+export type Zip = { a: P3; b: P3; /** 아직 걸리지 않은 줄 */ off?: boolean; /** 위로 끌어 올리는 줄 */ rise?: boolean; /** 하늘로 휘어 오르는 줄: 가운데가 솟는 높이 (아타카) */ arc?: number; /** 닿는 곳의 이름 */ to?: string };
+/** 줄 가운데가 처지는 깊이. 휘어 오르는 줄은 음수 */
+export const sagOf = (z: Zip) => (z.arc ? -z.arc : Math.hypot(z.b[0] - z.a[0], z.b[1] - z.a[1], z.b[2] - z.a[2]) * 0.02);
 export const ZIPS: Zip[] = [];
 /** 음악당을 조율하면 백조의 성 남쪽 성벽 위까지 걸리는 줄 */
 export const RISE: Zip = { a: [0, 0, 0], b: [0, 0, 0], off: true, rise: true };
 /** 전망대에서 먼 곳까지 하늘에 오선줄을 건다: 전망대, 닿는 곳, 닿는 높이 */
 export function buildZips(b: Build) {
+  // 줄을 매단 기둥
+  const mast = (px: number, py: number, pz: number, top: number, w: number) => { const g = b.s(px, pz); g.cyl(px, py, pz, w * 1.7, w * 1.4, 0.34, 8, KIT.metal, GOLD, 1); g.cyl(px, py, pz, w, w * 0.8, top - py + 1.02, 8, KIT.wood, WARM, 1.4); g.cyl(px, top + 1.02, pz, w * 1.5, w * 1.5, 0.08, 8, KIT.metal, GOLD, 1); finial(g, px, top + 1.1, pz, w * 1.5); for (let i = 0; i < 5; i++) g.cyl(px, top + i * 0.21 - 0.03, pz, w * 1.35, w * 1.35, 0.06, 8, KIT.metal, GOLD, 1); b.sol.cyl(px, pz, w, py, top + 1, 0); };
   for (const [id, x, z, up] of [['mill', 96, 330, 5], ['aqueduct', 258, 190, 7.8], ['belfry', 264.8, 35, 4], ['lookout', -167, 223, 5], ['observatory', -20, -545, 5.4], ['keep', 376, -31, 5.6], ['pavilion', 330, -298.7, 5.4]] as const) {
     const o = b.towers[id]; if (!o) continue; const d = Math.hypot(x - o.x, z - o.z), ux = (x - o.x) / d, uz = (z - o.z) / d, rise = id === 'pavilion', y = b.sol.floor(x, z, rise ? 400 : o.y - 2, 0).y; let e = 1; for (let s = 1; s < 9; s += 0.1) { if (b.sol.floor(o.x + ux * s, o.z + uz * s, o.y + 3, 0.02).y < o.y - 3) break; e = s; }
     const r = Math.max(1.5, Math.min(4.4, e - 0.7)), a: P3 = [o.x + ux * r, o.y + 3.25, o.z + uz * r], c: P3 = [x, y + up, z]; if (rise) { RISE.a = a; RISE.b = c; ZIPS.push(RISE); } else ZIPS.push({ a, b: c });
-    // 줄을 매단 두 기둥
-    const mast = (px: number, py: number, pz: number, top: number, w: number) => { const g = b.s(px, pz); g.cyl(px, py, pz, w * 1.7, w * 1.4, 0.34, 8, KIT.metal, GOLD, 1); g.cyl(px, py, pz, w, w * 0.8, top - py + 1.02, 8, KIT.wood, WARM, 1.4); g.cyl(px, top + 1.02, pz, w * 1.5, w * 1.5, 0.08, 8, KIT.metal, GOLD, 1); finial(g, px, top + 1.1, pz, w * 1.5); for (let i = 0; i < 5; i++) g.cyl(px, top + i * 0.21 - 0.03, pz, w * 1.35, w * 1.35, 0.06, 8, KIT.metal, GOLD, 1); b.sol.cyl(px, pz, w, py, top + 1, 0); };
     mast(a[0] - ux * 0.34, o.y, a[2] - uz * 0.34, a[1], 0.085); mast(x + ux * 0.4, y - (up > 7 ? 0.3 : 0), z + uz * 0.4, c[1], 0.12);
   }
+  // 북쪽 길의 끝에서 오딜의 여울 어귀로 내려가는 줄. 막다른 길이 되지 않게 한다
+  { const [ax, az, bx, bz] = [134, -296, 236, -112], d = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / d, uz = (bz - az) / d, ya = b.g.at(ax, az), yb = b.g.at(bx, bz); ZIPS.splice(ZIPS.indexOf(RISE), 0, { a: [ax, ya + 3.25, az], b: [bx, yb + 4, bz], to: '검은 여울' }); mast(ax - ux * 0.34, ya - 0.3, az - uz * 0.34, ya + 3.25, 0.1); mast(bx + ux * 0.4, yb - 0.3, bz + uz * 0.4, yb + 4, 0.12); }
 }
 
 export function buildLandmarks(b: Build) { windmill(b); aqueduct(b); lookout(b); observatory(b); pavilion(b); bridges(b); arenas(b); farm(b); gates(b); }

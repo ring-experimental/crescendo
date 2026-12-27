@@ -15,7 +15,7 @@ type Opt = Partial<THREE.RenderTargetOptions>;
 export class Stage {
   r: THREE.WebGLRenderer; q: Quality = 2; scene!: THREE.WebGLRenderTarget; w = 1; h = 1; /** 자동으로 조절되는 해상도 */ dyn = 1; auto = true; paintStrength = 1;
   private tri: THREE.Mesh; private fs = new THREE.Scene(); private oc = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); private m: Record<string, THREE.ShaderMaterial> = {}; private rts: Record<string, THREE.WebGLRenderTarget> = {};
-  zones = Array.from({ length: 12 }, () => new THREE.Vector4(0, 0, 0, 0)); wave = new THREE.Vector4(0, 0, 0, 0); sil = 1; exposure = 1; sat = 1.06; fade = 0; fadeC = new THREE.Color(0, 0, 0); hurt = 0; beatF = 0; tintC = new THREE.Color(0.5, 0.36, 0.12); shake = new THREE.Vector2(); vig = 0.34; private pan = new THREE.Vector2();
+  /** 색이 돌아온 둥근 자리들: 0~7 전망대, 8 주인공, 9 결말, 10 산왕, 11 발키리, 12 가까운 늘임표, 13 가까운 단원 */ zones = Array.from({ length: 14 }, () => new THREE.Vector4(0, 0, 0, 0)); wave = new THREE.Vector4(0, 0, 0, 0); sil = 1; exposure = 1; sat = 1.06; fade = 0; fadeC = new THREE.Color(0, 0, 0); hurt = 0; beatF = 0; tintC = new THREE.Color(0.5, 0.36, 0.12); shake = new THREE.Vector2(); vig = 0.34; private pan = new THREE.Vector2();
   shA!: ShadowMap; shB!: ShadowMap; casters: { mesh: THREE.Mesh; depth: THREE.Material; far?: boolean }[] = []; private frame = 0; private ema = 16; private cool = 0;
   constructor(canvas: HTMLCanvasElement) {
     this.r = new THREE.WebGLRenderer({ canvas, antialias: false, depth: false, stencil: false, alpha: false, powerPreference: 'high-performance' }); this.r.outputColorSpace = THREE.LinearSRGBColorSpace; this.r.toneMapping = THREE.NoToneMapping; this.r.autoClear = false; this.r.info.autoReset = false; this.r.setPixelRatio(1);

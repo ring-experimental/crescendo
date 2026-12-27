@@ -1,9 +1,9 @@
 import * as THREE from 'three';
-import type { Zip } from '../world/landmarks.ts';
+import { sagOf, type Zip } from '../world/landmarks.ts';
 import { addBlend, U } from './paint.ts';
 
-const CRV = /* glsl */ `uniform vec3 A,B;uniform float uL,uTime,uBeat,uPluck,uH;
-vec3 crv(float k){vec3 p=mix(A,B,k);p.y-=4.*k*(1.-k)*uL*.02;return p;}
+const CRV = /* glsl */ `uniform vec3 A,B;uniform float uL,uSag,uTime,uBeat,uPluck,uH;
+vec3 crv(float k){vec3 p=mix(A,B,k);p.y-=4.*k*(1.-k)*uSag;return p;}
 float pix(vec3 p){return length(cameraPosition-p)*2./(projectionMatrix[1][1]*uH);}
 float wob(float k,float r){return sin(3.1416*k)*sin(k*uL*.42-uTime*(8.+r*1.7)+r)*(.010+.030*uBeat+.12*uPluck);}
 `;
@@ -13,7 +13,7 @@ export class ZipLines {
   constructor(zips: Zip[]) {
     const N = 72, v: number[] = [], ix: number[] = []; for (let r = 0; r < 5; r++) for (let i = 0; i <= N; i++) { const o = v.length / 3; v.push(i / N, r, -1, i / N, r, 1); if (i < N) ix.push(o, o + 1, o + 2, o + 2, o + 1, o + 3); } const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); geo.setIndex(ix);
     for (const z of zips) {
-      const l = Math.hypot(z.b[0] - z.a[0], z.b[1] - z.a[1], z.b[2] - z.a[2]), uni = () => ({ A: { value: new THREE.Vector3(...z.a) }, B: { value: new THREE.Vector3(...z.b) }, uL: { value: l }, uTime: U.uTime, uBeat: U.uBeat, uNight: U.uNight, uPluck: { value: 0 }, uH: { value: 1080 } });
+      const l = Math.hypot(z.b[0] - z.a[0], z.b[1] - z.a[1], z.b[2] - z.a[2]), uni = () => ({ A: { value: new THREE.Vector3(...z.a) }, B: { value: new THREE.Vector3(...z.b) }, uL: { value: l }, uSag: { value: sagOf(z) }, uTime: U.uTime, uBeat: U.uBeat, uNight: U.uNight, uPluck: { value: 0 }, uH: { value: 1080 } });
       const m = new THREE.ShaderMaterial({ ...addBlend, side: THREE.DoubleSide, uniforms: uni(), vertexShader: `${CRV}varying float vA,vK;void main(){float k=position.x;vec3 p=crv(k),t=normalize(crv(k+.003)-crv(k-.003));p.y+=position.y*.21+wob(k,position.y);vec3 s=normalize(cross(t,cameraPosition-p));float px=pix(p),r=max(.013,px*.62);vA=clamp(.013/r,.34,1.)*smoothstep(900.,300.,length(cameraPosition-p));vK=k;gl_Position=projectionMatrix*viewMatrix*vec4(p+s*r*position.z,1.);}`, fragmentShader: `uniform float uBeat,uNight,uPluck;varying float vA,vK;void main(){vec3 c=mix(vec3(.62,.36,.07),vec3(1.5,.95,.32),.35+.35*uBeat+.6*uPluck)*mix(1.,1.35,uNight);float a=vA*.95;gl_FragColor=vec4(c*a,a);}` });
       const q: number[] = [], c: number[] = [], qi: number[] = [], M = Math.max(6, Math.round(l / 5.5)); let s = (l * 7919) % 1; const rnd = () => (s = (s * 9301.7 + 0.2113) % 1); for (let i = 0; i < M; i++) { const o = q.length / 4, k0 = (i + rnd() * 0.6) / M, row = Math.floor(rnd() * 9) / 2, kind = Math.floor(rnd() * 3); for (const [x, y] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { q.push(k0, row, kind, 0); c.push(x, y, 0); } qi.push(o, o + 1, o + 2, o, o + 2, o + 3); }
       const g2 = new THREE.BufferGeometry(); g2.setAttribute('position', new THREE.Float32BufferAttribute(c, 3)); g2.setAttribute('inst', new THREE.Float32BufferAttribute(q, 4)); g2.setIndex(qi);

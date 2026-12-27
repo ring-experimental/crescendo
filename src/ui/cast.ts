@@ -10,6 +10,7 @@ export const CAST: [string, string, Who[]][] = [
     { id: 'rosa', im: ['rosa'], name: '로자', it: 'la campanara', role: '대성당의 종지기', ok: talk('rosa'), text: T('codex_rosa'), done: beat('silence'), after: '다음 연주회에는 앞자리를 부탁한다고 했다.' },
     { id: 'anton', im: ['anton'], name: '안톤', it: 'il liutaio', role: '현악기 장인', ok: talk('anton'), text: T('codex_anton'), how: '흩어진 악보 낱장을 세 장 모을 때마다 지휘봉을 손봐 준다.' },
     { id: 'folk', im: ['folk_a', 'folk_b'], name: '젤론도 사람들', it: 'la gente', role: '빵집 딸, 굴뚝 청소부, 뱃사공, 풍차지기, 별 보는 이…', ok: talk('mina', 'otto', 'liesl', 'karl', 'greta', 'hans', 'elsa', 'peter'), text: '노래하던 입 모양 그대로, 돌던 발끝 그대로 그림이 되어 멈춰 있었다. 가까운 전망대의 소리굽쇠가 울리면 하나둘 깨어나 하던 말을 마저 한다.', how: '굴뚝 청소부 오토, 풍차지기 페터, 천문학자 엘자는 저마다 자랑하는 질주 길을 하나씩 안다.' },
+    { id: 'mates', im: ['folk_b', 'folk_a'], name: '비워 둔 네 자리', it: 'le quattro sedie', role: '초연 사흘 전에 내보낸 단원들', ok: talk('bruno', 'clara', 'fritz', 'marta'), text: '팀파니의 브루노, 제2바이올린의 클라라, 호른의 프리츠, 오보에의 마르타. 몸에 밴 음 하나씩을 붙든 덕에 굳지 않았다. 음을 되찾게 도우면 음악당의 제자리로 돌아온다.', how: '누르는 박보다 비워 두는 박이 어렵다. 한 바퀴를 먼저 듣고, 쉬는 박에는 손을 멈춘다.', done: (s) => ['bruno', 'clara', 'fritz', 'marta'].every((k) => s.quests[k]?.s === 3), after: '악단석의 네 자리가 모두 찼다.' },
   ]],
   ['침묵의 무리', 'senza voce', [
     { id: 'husk', im: ['husk'], name: '무음병', it: 'il muto', role: '속이 빈 연미복', ok: met('husk'), text: '대침묵이 삼킨 단원들의 연미복에 고요만 들어찬 것. 만들다 만 부러진 활을 칼처럼 쥐고, 들리지 않는 박에 맞춰 비틀거리며 걷는다.', how: '두 박 전에 치켜들고 박 위에 내리친다. 정박에 받아넘기면 그 자리에서 무너진다.' },
