@@ -134,7 +134,7 @@ DESIGN: total length about nine times the length of the handle. The blade is a p
 ### hero_paint — 모델을 그린 안내 그림 위에 다시 칠하기 (몸)
 
 - 결과: `art-src/hero_paint.png`
-- 첨부: `work/guide/hero_g1 (tools/forge/hero.py가 그린 안내 그림)`, `hero_turn_v1`
+- 첨부: `work/guide/hero_g1 (tools/forge/hero_v1.py가 그린 안내 그림)`, `hero_turn_v1`
 
 ```text
 Create one image, landscape 16:9.

@@ -6,6 +6,7 @@ art-src
 characters/node_modules
 characters/art-src
 characters/work
+characters/archive
 tools/test/shots
 tools/world/out
 # 큰 데이터는 형상 관리하지 않는다. 배포본(gh-pages)에서 되받는다: npm run assets

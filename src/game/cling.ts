@@ -90,4 +90,4 @@ export class Cling {
   private unstow() { const w = this.rig.by.weapon; this.stow = 0; if (w) { w.position.set(0, 0, 0); w.quaternion.identity(); } }
 }
 const UP = new THREE.Vector3(0, 1, 0), _q = v(), _p = v(), _h = v(), _f = v(), _r = new THREE.Quaternion(), _m = new THREE.Matrix4(), _i = new THREE.Matrix4();
-const BACK = new THREE.Matrix4().compose(new THREE.Vector3(-0.15, 0.36, -0.135), new THREE.Quaternion().setFromEuler(new THREE.Euler(0.1, 0, Math.PI + 0.36, 'YXZ')), new THREE.Vector3(1, 1, 1));
+const BACK = new THREE.Matrix4().compose(new THREE.Vector3(-0.15, 0.36, -0.105), new THREE.Quaternion().setFromEuler(new THREE.Euler(0.135, 0, Math.PI + 0.36, 'YXZ')), new THREE.Vector3(1, 1, 1));
