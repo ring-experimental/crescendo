@@ -70,7 +70,7 @@ npm start
 | `characters/` | 인물 모델을 만든 곳. `dist/`의 완성본을 `node tools/port-characters.mjs`로 옮겨 온다 |
 | `tools/` | 지형·모델·악기·그림·글꼴을 굽는 도구와 자동 플레이 시험(`npm test`) |
 | `docs/` | 설계서와 인물 규격 |
-| `assets-src/`, `art-src/` | 내려받은 무료 에셋 원본과 생성한 그림 원본 (게임에는 구운 결과만 들어간다) |
+| `assets-src/`, `art-src/` | 내려받은 무료 에셋 원본과 생성한 그림·동작 원본 (게임에는 구운 결과만 들어간다) |
 
 ## 배포
 
@@ -86,6 +86,7 @@ npm run deploy
 
 - 악기: VSCO 2 Community Edition (CC0 1.0)
 - 마을·나무·소품·동작: Quaternius MegaKit 시리즈, Universal Animation Library 1·2 (CC0 1.0)
+- 걷기·달리기·칼 쓰기·맞기 동작 15개: 위의 동작을 본보기로 NVIDIA Kimodo와 ProtoMotions로 새로 만듦 (NVIDIA Open Model License, 모델은 들어 있지 않음)
 - 인물: MakeHuman 기본 인체를 바탕으로 옷·머리·무기를 새로 지음 (바탕은 CC0 1.0). 자세한 내용은 [characters/CREDITS.md](characters/CREDITS.md)
 - 그림: Gemini로 생성해 다듬은 AI 생성 그림 (부탁한 글은 [tools/art/prompts.mjs](tools/art/prompts.mjs))
 - 글꼴: 고운바탕, Cormorant Garamond (SIL OFL 1.1)

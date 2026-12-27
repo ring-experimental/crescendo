@@ -29,13 +29,15 @@ export abstract class Boss extends Foe {
   protected *loop(): Co { for (;;) { const L = this.moves().filter((m) => m[1] > 0 && (m[0] !== this.last || Math.random() < 0.25)); let w = L.reduce((s, m) => s + m[1], 0) * Math.random(), m = L[0]; for (const x of L) if ((w -= x[1]) <= 0) { m = x; break; } if (m) { this.last = m[0]; this.tell(m[0]); yield* m[2](); } yield* this.roam(this.phase > 1 ? 1.2 : 2.2); } }
   protected think(dt: number, d: number) {
     this.dt = dt; if (this.state === 'stagger' || this.state === 'fall') { super.think(dt, d); if (this.dy > 0) this.dy = Math.max(0, this.dy - dt * 9); if ((this.state as string) === 'chase') { this.poise = this.s.poise; this.go('script'); this.co = !this.on ? null : this.turning ? this.shift() : this.loop(); } return; }
-    if (this.state !== 'script') this.go('script'); if (!this.on) { this.b.play(this.s.idle, 0.3); this.p.y = this.F.sol.floor(this.p.x, this.p.z, this.p.y + 1, 0).y; return; } if (this.F.pl.state === 'dead') { this.b.play(this.s.stance, 0.3); return; }
+    if (this.state !== 'script') this.go('script'); if (!this.on) { if ((this.cryT -= dt) <= 0) this.b.play(this.s.idle, 0.3); this.p.y = this.F.sol.floor(this.p.x, this.p.z, this.p.y + 1, 0).y; return; } if (this.F.pl.state === 'dead') { this.b.play(this.s.stance, 0.3); return; }
     const k = this.hp / this.maxHp; if (this.phase <= this.cuts.length && k < this.cuts[this.phase - 1]) { this.phase++; this.drop(); this.co = this.shift(); this.turning = true; this.tell('phase'); } if (this.turning && !this.co) this.co = this.shift(); if (this.co && this.co.next().done) { this.co = this.loop(); this.turning = false; }
     const A = this.arena, dx = this.p.x - A.x, dz = this.p.z - A.z, l = Math.hypot(dx, dz); if (l > A.r - 2.5) { this.p.x = A.x + (dx / l) * (A.r - 2.5); this.p.z = A.z + (dz / l) * (A.r - 2.5); }
   }
   /** 국면이 바뀔 때. 다 끝나야 다음 싸움으로 넘어가고, 그동안에는 비틀거리지 않는다 */
   protected *shift(): Co { yield* this.roar(); }
   stagger(beats: number) { if (!this.turning) super.stagger(beats); }
+  /** 싸우기 전, 처음 만나는 장면의 포효. 다 지를 때까지는 think가 서 있는 동작으로 덮지 않는다 */
+  cry() { this.cryT = this.b.play(this.F.db.has('Boss_Roar') ? 'Boss_Roar' : 'Hit_Knockback', 0.15, 0.8, true); } private cryT = 0;
   protected *roar(): Co { const F = this.F; F.sfx.dread(2); F.cam.shake(2.4, 0.8); this.b.play(this.F.db.has('Boss_Roar') ? 'Boss_Roar' : 'Hit_Knockback', 0.12, 0.8, true); F.vfx.ring(this.p, 1, 16, 1, COL.violet, 1); F.vfx.ink(this.chest, 24, 1.6); this.shove(9, 7); yield* this.wait(2.5); }
   /** 다가선 주인공을 밀어낸다 */
   protected shove(r: number, v: number) { const p = this.F.pl; const dx = p.p.x - this.p.x, dz = p.p.z - this.p.z, d = Math.hypot(dx, dz) || 1; if (d < r) { p.v.x += (dx / d) * v; p.v.z += (dz / d) * v; } }

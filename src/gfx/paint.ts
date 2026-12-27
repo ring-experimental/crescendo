@@ -191,8 +191,10 @@ ${''}void main(){${XFORM}gl_Position=projectionMatrix*viewMatrix*wp;}`, fragment
     fragmentShader: `uniform sampler2DArray uLeaf;varying vec2 vUv;flat varying float vLa;void main(){float L=floor(vLa+.5);if(L>2.5&&textureLod(uLeaf,vec3(vUv,L),1.).a<.4)discard;gl_FragColor=vec4(1.);}`,
   });
 }
-/** 뼈대가 있거나 없는 등장인물 */
-export function charMaterial(opt: { map?: THREE.Texture | null; color?: THREE.Color; rough?: number; glow?: THREE.Color | null; mask?: number; vcol?: boolean; side?: THREE.Side; alphaTest?: number; tint?: { value: THREE.Color } }) {
+/** 옷자락이 뒤틀려 법선이 보는 쪽과 반대로 누운 곳에서는 화면에 보이는 실제 면의 방향을 쓴다. 그러지 않으면 가장자리 빛이 천 전체에 켜져 허옇게 뜬다. 깃털은 바로 그 빛으로 결이 보이므로 날개가 있는 인물에는 쓰지 않는다 */
+const TWIST = '{vec3 W=normalize(cameraPosition-vP),G=cross(dFdx(vP),dFdy(vP));N=normalize(mix(N,G*sign(dot(G,W))/max(length(G),1e-12),sat1(dot(N,W)*-6.)*.98));}';
+/** 뼈대가 있거나 없는 등장인물. cloth는 다리에 밀려 뒤틀리는 옷자락이 있다는 뜻 */
+export function charMaterial(opt: { map?: THREE.Texture | null; color?: THREE.Color; rough?: number; glow?: THREE.Color | null; mask?: number; vcol?: boolean; side?: THREE.Side; alphaTest?: number; tint?: { value: THREE.Color }; cloth?: boolean }) {
   const m = new THREE.ShaderMaterial({
     side: opt.side ?? THREE.FrontSide,
     uniforms: { ...base(), uMask: { value: opt.mask ?? 0 }, uMap: { value: opt.map ?? null }, uCol: { value: opt.color ?? new THREE.Color(1, 1, 1) }, uGlow: { value: opt.glow ?? new THREE.Color(0, 0, 0) }, uGloss: { value: opt.rough != null ? (1 - opt.rough) * 1.2 : 0.25 }, uFlash: { value: new THREE.Vector4(1, 1, 1, 0) }, uTint: opt.tint ?? { value: new THREE.Color(1, 1, 1) }, uRim: { value: 1 }, uDis: { value: 0 } },
@@ -204,7 +206,7 @@ ${PARS_V}varying vec2 vUv;varying vec3 vC;${opt.vcol ? 'attribute vec3 color;' :
 void main(){${CLIP}
   vec4 t=${opt.map ? 'texture2D(uMap,vUv)' : 'vec4(1.)'};${opt.alphaTest ? `if(t.a<${opt.alphaTest.toFixed(2)})discard;` : ''}
   float ed=0.;if(uDis>0.){float n=textureLod(uStrokes,vP.xy*.55+vP.z*.4,0.).r;float k=n*.8+.1-uDis*1.1;if(k<0.)discard;ed=smoothstep(.09,0.,k);}
-  vec3 a=t.rgb*uCol*uTint*vC;vec3 N=normalize(vN);if(!gl_FrontFacing)N=-N;
+  vec3 a=t.rgb*uCol*uTint*vC;vec3 N=normalize(vN);if(!gl_FrontFacing)N=-N;${opt.cloth ? TWIST : ''}
   vec3 c=paint(a,N,1.,.08,uGloss);c/=1.+max(0.,dot(c,vec3(.3,.59,.11))-.36)*.85;vec3 V=normalize(cameraPosition-vP);
   float fr=pow(1.-sat1(dot(N,V)),3.5);c+=(uSkyCol*.55+uSunCol*.22*sat1(dot(N,uSun)+.5))*fr*uRim*(.35+a);
   c+=uGlow*t.rgb;c+=vec3(1.6,.9,.3)*ed*2.;c=mix(c,uFlash.rgb,uFlash.a);
