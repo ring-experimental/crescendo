@@ -5,12 +5,16 @@ import '@fontsource/cormorant-garamond/latin-600.css';
 import './style.css';
 import type { Piece } from '../audio/score.ts';
 import type { Sfx } from '../audio/sfx.ts';
-import type { Act, Input } from '../core/input.ts';
+import type { Act, Input, PadKind } from '../core/input.ts';
 import { BASE } from '../core/pack.ts';
 import { readT, type Said } from '../game/lines.ts';
 
 const KEY: Record<Act, string> = { jump: 'Space', sprint: 'Shift', roll: 'C', attack: '왼쪽 클릭', guard: '오른쪽 클릭', shoot: 'Q', use: 'E', tutti: 'R', lock: 'F', map: 'M', book: 'Tab', menu: 'Esc', heavy: 'V' };
 const PADK: Record<Act, string> = { jump: 'A', roll: 'B', attack: 'X', use: 'Y', shoot: 'LB', guard: 'RB', sprint: 'RT', lock: 'R3', map: 'View', menu: 'Menu', tutti: '↑', book: '↓', heavy: 'X' };
+/** 플레이스테이션 단추의 도형. 글꼴마다 크기가 달라 그림으로 넣는다 (hint가 innerHTML과 견주므로 닫는 태그까지 적는다) */
+const ps = (d: string) => `<svg viewBox="0 0 12 12"><path d="${d}"></path></svg>`, CROSS = ps('M2.4 2.4l7.2 7.2M9.6 2.4l-7.2 7.2'), CIRCLE = ps('M6 1.7a4.3 4.3 0 1 0 0 8.6a4.3 4.3 0 1 0 0-8.6z'), SQUARE = ps('M2.3 2.3h7.4v7.4h-7.4z'), TRIANGLE = ps('M6 1.6l4.7 8.1h-9.4z');
+const DS5: Record<Act, string> = { ...PADK, jump: CROSS, roll: CIRCLE, attack: SQUARE, use: TRIANGLE, heavy: SQUARE, shoot: 'L1', guard: 'R1', sprint: 'R2', map: 'Create', menu: 'Options' };
+const PADS: Record<PadKind, Record<Act, string>> = { xbox: PADK, ds5: DS5, ds4: { ...DS5, map: 'Share' } };
 export const el = (tag: string, cls = '', html = '', to?: HTMLElement) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; to?.append(e); return e; };
 const wait = (s: number) => new Promise<void>((r) => setTimeout(r, s * 1000));
 
@@ -24,10 +28,17 @@ export class UI {
   }
   private push() { const g = this.go; this.go = null; g?.(); }
   /** 패드 단추도 받는다 */
-  update(dt: number) { if (this.askEnd && performance.now() - this.askT > 280) { const i = this.inp; if (i.hit('use') || i.hit('jump')) this.askEnd(true); else if (i.hit('roll') || i.hit('menu')) this.askEnd(false); } if (this.pickEnd && performance.now() - this.askT > 280) { const i = this.inp, m = Math.abs(i.move.y) > 0.5 ? Math.sign(i.move.y) : 0; if (m !== this.pickMv) { this.pickMv = m; if (m) this.pickSet?.(this.pickN - m); } if (i.hit('use') || i.hit('jump')) this.pickEnd(this.pickN); else if (i.hit('roll') || i.hit('menu')) this.pickEnd(-1); } if (this.go && (this.inp.hit('use') || this.inp.hit('jump'))) this.push(); if (this.nwT > 0 && (this.nwT -= dt) <= 0) this.nw.classList.remove('on'); }
+  update(dt: number) { this.recap(); if (this.askEnd && performance.now() - this.askT > 280) { const i = this.inp; if (i.hit('use') || i.hit('jump')) this.askEnd(true); else if (i.hit('roll') || i.hit('menu')) this.askEnd(false); } if (this.pickEnd && performance.now() - this.askT > 280) { const i = this.inp, m = Math.abs(i.move.y) > 0.5 ? Math.sign(i.move.y) : 0; if (m !== this.pickMv) { this.pickMv = m; if (m) this.pickSet?.(this.pickN - m); } if (i.hit('use') || i.hit('jump')) this.pickEnd(this.pickN); else if (i.hit('roll') || i.hit('menu')) this.pickEnd(-1); } if (this.go && (this.inp.hit('use') || this.inp.hit('jump'))) this.push(); if (this.nwT > 0 && (this.nwT -= dt) <= 0) this.nw.classList.remove('on'); }
   next() { return new Promise<void>((r) => { this.inp.clear(); this.go = r; }); }
   /** {use} 같은 자리를 지금 쓰는 장치의 단추로 바꾼다 */
-  tx(s: string) { return s.replace(/\{(\w+)\}/g, (_, a) => (a === 'move' ? (this.inp.pad ? '<kbd class="pad">L</kbd>' : '<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>') : a === 'look' ? (this.inp.pad ? '<kbd class="pad">R</kbd>' : '<kbd>마우스</kbd>') : `<kbd class="${this.inp.pad ? 'pad' : ''}">${(this.inp.pad ? PADK : KEY)[a as Act] ?? a}</kbd>`)); }
+  tx(s: string) { return s.replace(/\{(\w+)\}/g, (_, a) => `<key-cap data-k="${a}">${this.cap(a)}</key-cap>`); }
+  private cap(a: string) {
+    const pad = this.inp.pad; if (a === 'move') return pad ? '<kbd class="pad">L</kbd>' : '<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>'; if (a === 'look') return pad ? '<kbd class="pad">R</kbd>' : '<kbd>마우스</kbd>';
+    const t = (pad ? PADS[this.inp.kind] : KEY)[a as Act] ?? a; return `<kbd class="${pad ? (t.length > 2 && t[0] !== '<' ? 'pad long' : 'pad') : ''}">${t}</kbd>`;
+  }
+  private dev = '';
+  /** 쓰는 장치가 바뀌면 이미 떠 있는 안내의 단추도 바꾼다 */
+  private recap() { const d = this.inp.pad ? this.inp.kind : ''; if (d === this.dev) return; this.dev = d; for (const e of this.root.querySelectorAll<HTMLElement>('key-cap')) e.innerHTML = this.cap(e.dataset.k!); }
   scene(on: boolean) { this.root.classList.toggle('scene', on); }
   private qNow = '';
   quest(title: string, text: string, fresh = true) { this.q.style.opacity = text ? '1' : '0'; if (!text) { this.qNow = ''; return; } const h = `<b>${title}</b><p>${this.tx(text)}</p>`; if (h !== this.qNow) { this.qNow = h; this.q.innerHTML = h; } else if (!fresh) return; if (fresh) { this.q.classList.remove('new'); void this.q.offsetWidth; this.q.classList.add('new'); } }
@@ -78,7 +89,7 @@ export class UI {
   }
   /** 이야기 그림. 그림마다 여러 줄의 해설 */
   async still(list: { im: string; text: string[] }[], o: { hold?: boolean } = {}) {
-    this.telling = true; const S = this.st; S.innerHTML = `<div class="sh"></div><p></p><small>${this.tx('{jump} 다음')} &nbsp; ${this.inp.pad ? this.tx('{menu}') : '<kbd>Esc</kbd>'} 건너뛰기</small>`; S.classList.add('on'); let skip = false; const esc = (e: KeyboardEvent) => { if (e.code === 'Escape') { skip = true; this.push(); } }; addEventListener('keydown', esc); const p = S.querySelector('p')!; let prev: HTMLElement | null = null;
+    this.telling = true; const S = this.st; S.innerHTML = `<div class="sh"></div><p></p><small>${this.tx('{jump} 다음')} &nbsp; ${this.tx('{menu}')} 건너뛰기</small>`; S.classList.add('on'); let skip = false; const esc = (e: KeyboardEvent) => { if (e.code === 'Escape') { skip = true; this.push(); } }; addEventListener('keydown', esc); const p = S.querySelector('p')!; let prev: HTMLElement | null = null;
     for (const s of list) { if (skip) break; const im = el('div', 'im'); im.style.backgroundImage = `url(${BASE}art/${s.im}.webp)`; S.prepend(im); await img(`${BASE}art/${s.im}.webp`); void im.offsetWidth; im.classList.add('on'); const old = prev; if (old) { old.classList.remove('on'); setTimeout(() => old.remove(), 1500); } prev = im; await wait(0.5); for (const t of s.text) { if (skip) break; p.innerHTML = this.tx(t); p.classList.add('on'); await Promise.race([this.next(), wait(readT(t) + 1.4)]); this.go = null; p.classList.remove('on'); await wait(0.35); } }
     removeEventListener('keydown', esc); if (!o.hold) { S.classList.remove('on'); await wait(0.9); S.innerHTML = ''; } this.telling = false; this.inp.clear();
   }
