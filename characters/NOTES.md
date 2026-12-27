@@ -135,8 +135,17 @@
 - `npm run build -- hero npc_bell`(= `node tools/build.mjs …`)이 고른 인물을 구워 `dist/`에 넣고, 규격 검사와 `manifest.json`의 수치 갱신까지 한다. 한 인물에 1분 안팎이다. 모양과 칠은 `tools/forge/<id>.py`에, 함께 쓰는 연장은 `char.py`·`garment.py`·`folkwear.py`·`armor.py`·`hair.py`·`feather.py`·`neck.py`에 있다.
 - 귀 뒤의 검은 세모 얼룩은 입속을 한 가지 어두운 색으로 모으는 `Char.mouth()`가 같은 높이의 목 옆면까지 잡아서 생겼다. 이제 입의 가운데 줄에 걸친 덩어리만 고르고, `neck.py`가 목덜미에 묻은 머리·옷깃 색도 걷어낸다. 같은 일이 다시 생기면 `tools/check.mjs`가 "입속 색 면이 밖에서 보임"으로 알려 준다.
 - 같은 스크립트는 언제 구워도 같은 파일이 나온다. 전에는 `kit.py`의 `hash01`이 실행할 때마다 달라지는 파이썬 문자열 해시를 써서 술·털의 모양과 설정화 맞춤이 구울 때마다 조금씩 달라졌다(12월 26일에 고침). 로자 말고는 다시 굽지 않았으므로, `hash01`을 쓰는 인물은 다음에 구울 때 그 모양이 한 번 달라진다.
-- 필요한 것: Blender 5.2, `work/src/mpfb`(인체 자료), `work/pylib`(SciPy·OpenCV), 뷰어가 쓰는 `work/anims.glb`(`node tools/skeleton.mjs`로 다시 만든다).
+- 필요한 것: Blender 5.2, `work/src/mpfb`(인체 자료), `work/pylib`(SciPy·OpenCV), 주인공의 입체본 `work/turn/hero`(아래 "주인공 2판"), 뷰어가 쓰는 `work/anims.glb`(`node tools/skeleton.mjs`로 다시 만든다).
 - `work/`의 나머지는 확인용 화면과 중간 파일이라 지워도 된다. 큰 것은 `work/src/`의 Quaternius 옷·인체 두 팩(견줘 보기만 한 것, 약 790MB)과 `work/shots/`(약 500MB)다.
+
+## 주인공 2판 (12월 27일에 바꿈)
+
+- 게임의 주인공 `hero`는 턴테이블 영상에서 입체를 되살리고 그 모양에 맞춰 지은 2판이다. 되살린 입체본은 `work/turn/hero`에 있고(되살린 순서는 `work/turn/tools/README.md`), `tools/forge/turn.py`가 이것을 읽어 `hero.py`가 몸과 옷을, `hero_head.py`가 얼굴과 머리카락을 짓는다. 입체본이 없으면 다시 구울 수 없으니 `work/`를 비울 때 남긴다.
+- 뼈, 표정, 쥐는 뼈의 이름과 무기가 1판과 같아서 그대로 바꿔 끼웠다. 등이 더 날씬해서, 벽을 탈 때 검을 메는 자리(`src/game/cling.ts`의 `BACK`)만 새 등에 맞췄다.
+- 코트 자락은 한쪽에 사슬 셋이다: 옆 `x_coat`, 뒤옆 `x_coatm`, 뒤 `x_coatb`. 처음에는 뒤에 하나뿐이라 다리를 뒤나 옆으로 뻗으면 허벅지가 옆자락을 뚫고 나왔다. 동작 46개에서 뚫린 넓이를 재면 평균 189cm²에서 28cm²로 줄었다(서 있을 때는 431 → 0). 자리와 세기는 `hero.py`의 `HANG`에서 고친다. 구르기, 큰 베기, 뛰어오르는 순간에는 아직 잠깐씩 닿는다.
+- **1판은 보관만 한다.** 모델은 `archive/hero_v1/`에 있다: 게임용 `hero_v1.glb`, 블렌더 같은 다른 프로그램용 `hero_v1_plain.glb`. 스크립트는 `tools/forge/hero_v1.py`다. 게임도 2판도 이것들을 쓰지 않는다. `archive/`는 git에 올라가지 않는다. 스크립트로 다시 구우면 위의 `hash01` 때문에 술 모양이 조금 달라지므로 `archive/`의 파일이 원본이다.
+- 1판을 다시 넣으려면 `archive/hero_v1/hero_v1.glb`를 `dist/hero.glb`로 복사하고 저장소 맨 위에서 `node tools/port-characters.mjs`를 돌린다. `BACK`은 z -0.135, 기울기 0.1이 1판의 값이다. 2판은 `npm run build -- hero`로 다시 나온다.
+- 다른 3D 프로그램에서 열어 볼 GLB는 `node tools/plain.mjs <이름>`이 만든다. 줄이기 전의 면에 압축 없는 그림을 쓴다.
 
 ## 규격에서 달라진 점·알아둘 점
 

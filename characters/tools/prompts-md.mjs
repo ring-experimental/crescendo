@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 const root = resolve(import.meta.dirname, '..'), rd = (n) => readFileSync(`${root}/prompts/${n}.txt`, 'utf8').trim(), all = readdirSync(`${root}/prompts`).map((f) => f.replace('.txt', ''));
 const L = [ // 이름, 하는 일, 첨부, 만든 뒤의 파일 이름(다르면)
   ['hero_turn', '주인공의 설정화. 이 그림이 모든 인물의 화풍 기준이 되었다', [], 'hero_turn_v1'], ['hero_head', '주인공의 얼굴 (정면·옆면·뒷면)', ['hero_turn_v1']], ['hero_weapon', '지휘검', ['hero_turn_v1']],
-  ['hero_paint', '모델을 그린 안내 그림 위에 다시 칠하기 (몸)', ['work/guide/hero_g1 (tools/forge/hero.py가 그린 안내 그림)', 'hero_turn_v1']], ['hero_headpaint', '모델을 그린 안내 그림 위에 다시 칠하기 (머리)', ['work/guide/hero_h1 (안내 그림)', 'hero_head']],
+  ['hero_paint', '모델을 그린 안내 그림 위에 다시 칠하기 (몸)', ['work/guide/hero_g1 (tools/forge/hero_v1.py가 그린 안내 그림)', 'hero_turn_v1']], ['hero_headpaint', '모델을 그린 안내 그림 위에 다시 칠하기 (머리)', ['work/guide/hero_h1 (안내 그림)', 'hero_head']],
   ['husk_turn', '무음병'], ['brute_turn', '종 머리 거한'], ['lancer_turn', '음차 창병'], ['metronome_turn', '걷는 메트로놈'], ['crow_turn', '음표 까마귀'], ['boss_troll_turn', '산왕'], ['boss_odile_turn', '흑조 오딜'], ['boss_valkyrie_turn', '빙하의 발키리'], ['boss_silence_turn', '대침묵'],
   ['npc_bell_turn', '종지기 할머니'], ['npc_luthier_turn', '현악기 장인'], ['npc_folk_a_turn', '마을 사람 (디른들)'], ['npc_folk_b_turn', '마을 사람 (레더호젠)'],
 ];
