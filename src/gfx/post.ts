@@ -19,12 +19,12 @@ export const DOWN = `varying vec2 vU;uniform sampler2D tA;uniform vec2 uPx;void 
 export const UP = `varying vec2 vU;uniform sampler2D tA,tB;uniform vec2 uPx;uniform float uK;void main(){vec3 c=vec3(0.);c+=textureLod(tA,vU+uPx*vec2(-2.,0.),0.).rgb+textureLod(tA,vU+uPx*vec2(2.,0.),0.).rgb+textureLod(tA,vU+uPx*vec2(0.,2.),0.).rgb+textureLod(tA,vU+uPx*vec2(0.,-2.),0.).rgb;c+=2.*(textureLod(tA,vU+uPx*vec2(-1.,1.),0.).rgb+textureLod(tA,vU+uPx*vec2(1.,1.),0.).rgb+textureLod(tA,vU+uPx*vec2(1.,-1.),0.).rgb+textureLod(tA,vU+uPx*vec2(-1.,-1.),0.).rgb);gl_FragColor=vec4(c/12.*uK+textureLod(tB,vU,0.).rgb,1.);}`;
 
 /** 침묵한 땅은 종이 위의 연필 스케치로, 되찾은 땅은 유화로 */
-export const COMPOSE = `${DEPTH}varying vec2 vU;uniform sampler2D tScene,tAO,tBloom,uStrokes;uniform mat4 uInv;uniform vec3 uEye,uSunS;uniform vec2 uPx,uPan;uniform vec4 uZone[12];uniform vec4 uWave;uniform float uSil,uExp,uTime,uSat,uAOk,uRay;uniform vec3 uFlashC;
+export const COMPOSE = `${DEPTH}varying vec2 vU;uniform sampler2D tScene,tAO,tBloom,uStrokes;uniform mat4 uInv;uniform vec3 uEye,uSunS;uniform vec2 uPx,uPan;uniform vec4 uZone[14];uniform vec4 uWave;uniform float uSil,uExp,uTime,uSat,uAOk,uRay;uniform vec3 uFlashC;
 float lum(vec3 c){return dot(c,vec3(.2126,.7152,.0722));}
 vec3 tone(vec3 x){x*=uExp*.5;x=(x*(2.36*x+.05))/(x*(2.3*x+.62)+.13);return clamp(x,0.,1.);}
 vec3 enc(vec3 c){return mix(12.92*c,1.055*pow(max(c,vec3(0.)),vec3(1./2.4))-.055,step(.0031308,c));}
 float silence(vec3 P){float e=(textureLod(uStrokes,P.xz*.0052+P.y*.0031,0.).r-.5)*62.+(textureLod(uStrokes,P.xz*.027+P.y*.021,0.).r-.5)*20.;float s=1.;
-  for(int i=0;i<12;i++){vec4 z=uZone[i];if(z.z<=0.)continue;float k=min(1.,z.z/70.);s=min(s,smoothstep(z.z-9.*k,z.z+3.*k,distance(P.xz,z.xy)+e*k));}return s*uSil;}
+  for(int i=0;i<14;i++){vec4 z=uZone[i];if(z.z<=0.)continue;float k=min(1.,z.z/70.);s=min(s,smoothstep(z.z-9.*k,z.z+3.*k,distance(P.xz,z.xy)+e*k));}return s*uSil;}
 void main(){
   vec4 sc=textureLod(tScene,vU,0.);float z=textureLod(tDepth,vU,0.).r;float d=linD(vU);
   vec4 wp=uInv*vec4(vU*2.-1.,z*2.-1.,1.);vec3 P=wp.xyz/wp.w;vec3 dir=normalize(P-uEye);bool sky=z>=.99999;if(sky)P=uEye+dir*620.;

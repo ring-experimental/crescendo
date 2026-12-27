@@ -18,7 +18,7 @@ export class Music {
   constructor(a: App) { this.a = a; a.game.k.onPiece = (p: Piece) => this.heard(p); }
   private heard(p: Piece) { this.a.ui.now(p); const s = this.a.save; if (!s.heard.includes(p.id)) s.heard.push(p.id); }
   /** 그 자리의 침묵: 0 되찾음, 1 침묵 */
-  at(x: number, z: number) { const st = this.a.game.stage; let s = 1; for (let i = 0; i < st.zones.length; i++) { const q = st.zones[i]; if (q.z <= 0 || i === 8 || i === 9) continue; const k = Math.min(1, q.z / 70); s = Math.min(s, smooth(q.z - 9 * k, q.z + 3 * k, Math.hypot(x - q.x, z - q.y))); } return s * st.sil; }
+  at(x: number, z: number) { const st = this.a.game.stage; let s = 1; for (let i = 0; i < st.zones.length; i++) { const q = st.zones[i]; if (q.z <= 0 || i === 8 || i === 9 || i === 13) continue; const k = Math.min(1, q.z / 70); s = Math.min(s, smooth(q.z - 9 * k, q.z + 3 * k, Math.hypot(x - q.x, z - q.y))); } return s * st.sil; }
   regionAt(x: number, z: number): RegionId { let b: RegionId = 'meadow', bs = 1e9; for (const id in REGIONS) { const r = REGIONS[id as RegionId], d = Math.hypot(x - r.x, z - r.z) / r.r; if (d < bs) { bs = d; b = id as RegionId; } } return b; }
   private hourKey(h: number) { return h < 4.8 || h > 20.4 ? 'night' : h < 9.4 ? 'dawn' : h < 16.6 ? 'day' : 'dusk'; }
   /** 오르골처럼 한 번만 */

@@ -5,7 +5,7 @@ import type { App } from './app.ts';
 import { by, ids, type LineId, readT, T } from './lines.ts';
 
 /** 외치는 이마다의 악기 */
-const VOICE: Record<string, Voice> = { 산왕: { i: 'bn', k: 38 }, 오딜: { i: 'ob', k: 69 }, 발키리: { i: 'hn', k: 55 }, 대침묵: { i: 'vc', k: 40 } };
+const VOICE: Record<string, Voice> = { 산왕: { i: 'bn', k: 38 }, 오딜: { i: 'ob', k: 69 }, 발키리: { i: 'hn', k: 55 }, 대침묵: { i: 'vc', k: 40 }, 브루노: { i: 'bn', k: 43 }, 클라라: { i: 'va', k: 67 }, 프리츠: { i: 'hn', k: 50 }, 마르타: { i: 'ob', k: 69 } };
 const A = 'ch2_troll_02_', B = 'ch2_odile_02_', C1 = 'ch2_valk_b1_', C2 = 'ch2_valk_b2_', C3 = 'ch2_valk_b3_', D = 'ch4_castle_02_', L = (h: string, ...n: number[]) => n.flatMap((i) => ids(h, i, i));
 /**
  * 싸움의 대목마다 외칠 말. 열쇠는 '수호자.대목.국면', 여러 묶음이면 번갈아 쓴다
@@ -21,6 +21,8 @@ const CUES: Record<string, LineId[][]> = {
 const GUIDE: Record<string, LineId> = { 'troll.charge': 'ch2_troll_02_05', 'odile.fan': 'ch2_odile_02_02', 'odile.jete.2': 'ch2_odile_02_08', 'odile.jete.3': 'ch2_odile_02_08', 'odile.full.3': 'ch2_odile_02_11', 'valkyrie.swoop': 'ch2_valk_b1_03', 'silence.fate': 'ch4_castle_02_03', 'silence.rest': 'ch4_castle_02_11', 'silence.full.4': 'ch4_castle_03_09' };
 /** 하던 말을 끊고라도 들려야 하는 대목 */
 const LOUD = ['phase', 'stun', 'rest', 'down'];
+/** 환희의 합창 속에서, 되찾은 단원들이 한마디씩 얹는다 */
+const JOY: Record<string, LineId> = { bruno: 'q_joy_01', clara: 'q_joy_02', fritz: 'q_joy_03', marta: 'q_joy_04' };
 type Thought = { key: string; list: LineId[]; ok?: () => boolean };
 
 /** 놀이를 멈추지 않는 말: 싸우며 외치는 말과, 걸으며 스치는 속말 */
@@ -46,7 +48,7 @@ export class Barks {
     if (e.k === 'parry') this.cue(b.id, 'parry', b.phase); else if (e.k === 'judge' && e.what === 'attack') { this.run = e.j === 2 ? this.run + 1 : 0; if (this.run === 3) { this.run = 0; this.cue(b.id, 'good', b.phase); } } else if (e.k === 'level' && e.up) { if (e.l >= F.tutAt) this.cue(b.id, 'full', b.phase); if (e.l >= 4) this.cue(b.id, 'swell', b.phase); }
   }
   cue(id: string, what: string, ph: number) {
-    const k = `${id}.${what}`, full = `${k}.${ph}`, g = GUIDE[full] ?? GUIDE[k]; if (g) this.a.tip(g, T(g), 9); const key = CUES[full] ? full : k, C = CUES[key]; if (!C) return; const loud = LOUD.includes(what); if (!loud && this.now - (this.at[key] ?? -99) < 24) return;
+    const k = `${id}.${what}`, full = `${k}.${ph}`, g = GUIDE[full] ?? GUIDE[k]; if (g) this.a.tip(g, T(g), 9); const key = CUES[full] ? full : k, joy = full === 'silence.swell.4' ? this.a.quests.mates.map((m) => [JOY[m]]) : [], C = joy.length ? [...CUES[key], ...joy] : CUES[key]; if (!C) return; const loud = LOUD.includes(what); if (!loud && this.now - (this.at[key] ?? -99) < (joy.length ? 9 : 24)) return;
     const n = this.turn[key] ?? 0; if (this.shout(C[n % C.length], loud ? 2 : 1)) { this.turn[key] = n + 1; this.at[key] = this.now; }
   }
   update(dt: number) {

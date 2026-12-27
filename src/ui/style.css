@@ -193,3 +193,13 @@ kbd.pad { border-radius: 50%; padding: 0; }
 /* 마지막 이름들 */
 .roll { position: absolute; inset: 0; background: #0c090bcc; opacity: 0; transition: opacity 2s; overflow: hidden; } .roll.on { opacity: 1; } .roll > div { position: absolute; left: 0; right: 0; top: 100%; text-align: center; font-size: 1.25rem; line-height: 2; } .roll h2 { font-size: 2.6rem; letter-spacing: .2em; margin: 4rem 0 .4rem; } .roll h3 { margin: 2.6rem 0 .2rem; color: var(--gold); font-weight: 400; } .roll img { width: 38rem; }
 @media (prefers-reduced-motion: reduce) { .title .bg, .still .im.on { animation: none; } }
+
+/* 악구: 마주 선 사람과 주고받는 마디 */
+.phrase { position: absolute; left: 50%; bottom: 13.5%; width: 52rem; max-width: 94vw; box-sizing: border-box; padding: 1.1rem 2rem 1rem; transform: translate(-50%, 1.2rem); text-align: center; color: var(--ink); background: url(/art/ui_paper.webp) center / cover; box-shadow: 0 .8rem 3rem #000a, inset 0 0 0 1px #b8945466; border-radius: 3px; opacity: 0; visibility: hidden; transition: opacity .3s, transform .4s, visibility 0s .4s; }
+.phrase.on { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity .3s, transform .4s; }
+.phrase h3 { margin: 0; font-size: 1.4rem; letter-spacing: .08em; } .phrase h3 i { margin-left: .8rem; font-size: 1.15rem; color: var(--gold2); }
+.phrase canvas { display: block; width: 100%; height: 10.4rem; } .phrase p { margin: 0; font-size: 1.05rem; line-height: 1.6; } .phrase small { font-size: .95rem; color: var(--ink2); }
+/* 여러 갈래 가운데 고르기 */
+.ask div.pick { flex-direction: column; align-items: stretch; gap: .25rem; margin-bottom: .9rem; } .ask .pick button { display: flex; justify-content: space-between; align-items: baseline; padding: .5rem 1rem; text-align: left; } .ask .pick small { font-size: .92rem; color: var(--ink2); }
+.ask .pick button.on { background: #a8741f2b; box-shadow: inset 2px 0 0 var(--gold2); } .ask .pick button.no { opacity: .5; }
+.quest small { font-size: .98rem; opacity: .9; }
